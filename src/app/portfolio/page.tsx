@@ -1,77 +1,133 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/layout/navbar";
+import PageHeader from "@/components/layout/page-header";
+import CTA from "@/components/sections/cta";
+import Footer from "@/components/layout/footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { agencyProjects, type ProjectCategory } from "@/lib/projects-data";
 
-const projects = [
-  {
-    title: "E-Commerce Platform",
-    client: "RetailTech Inc.",
-    description: "A fully responsive e-commerce platform with real-time inventory management and AI-powered recommendations.",
-    technologies: ["React", "Node.js", "PostgreSQL", "AWS"],
-    image: "https://via.placeholder.com/600x400",
-  },
-  {
-    title: "Healthcare Management System",
-    client: "MedCare Solutions",
-    description: "Integrated healthcare management system with electronic health records and appointment scheduling.",
-    technologies: ["Angular", "Python", "MongoDB", "Docker"],
-    image: "https://via.placeholder.com/600x400",
-  },
-  {
-    title: "Financial Analytics Dashboard",
-    client: "FinanceHub",
-    description: "Real-time financial analytics dashboard with predictive modeling and reporting capabilities.",
-    technologies: ["Vue.js", "Django", "TensorFlow", "GCP"],
-    image: "https://via.placeholder.com/600x400",
-  },
-];
+type FilterCategory = "All" | ProjectCategory;
+
+const categories: FilterCategory[] = ["All", "Web Apps", "E-Commerce", "Mobile Apps"];
 
 export default function Portfolio() {
+  const [selectedCategory, setSelectedCategory] = useState<FilterCategory>("All");
+
+  const filteredProjects =
+    selectedCategory === "All"
+      ? agencyProjects
+      : agencyProjects.filter((p) => p.category === selectedCategory);
+
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
-      <main className="pt-16">
-        <motion.section
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
-          className="py-20"
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h1 className="text-4xl font-bold text-gray-900 mb-6">Our Portfolio</h1>
-              <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                Explore our successful projects and see how we've helped businesses transform their digital presence
-              </p>
+    <div className="min-h-screen bg-[#F1F5F9] text-[#0A2540]">
+      <Navbar variant="dark" />
+      <main>
+        <PageHeader
+          eyebrow="Our Portfolio"
+          title="Live Client"
+          highlight="Systems"
+          description="Explore our sold and active production software—including 2 Sales Management web apps, a Shop Management POS system, and an E-Commerce platform."
+        />
+
+        <section className="py-16 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            {/* Category Filter Pills */}
+            <div className="mb-12 flex flex-wrap items-center justify-center gap-3">
+              {categories.map((cat) => {
+                const active = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`rounded-full px-5 py-2 text-sm font-medium transition-all ${
+                      active
+                        ? "bg-[#0A2540] text-[#F1F5F9] shadow-md ring-2 ring-[#14B8A6]/60"
+                        : "bg-white text-[#0A2540]/75 border border-slate-200 hover:border-[#14B8A6] hover:text-[#0A2540]"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {projects.map((project, index) => (
+            {/* Projects Grid */}
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {filteredProjects.map((project, index) => (
                 <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  key={project.slug}
+                  initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  transition={{ duration: 0.4, delay: index * 0.06 }}
                 >
-                  <Card className="overflow-hidden hover:shadow-lg transition-shadow">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-48 object-cover"
-                    />
-                    <CardHeader>
-                      <CardTitle className="text-xl">{project.title}</CardTitle>
-                      <p className="text-sm text-gray-500">Client: {project.client}</p>
+                  <Card className="group h-full overflow-hidden rounded-2xl border-slate-200 bg-white shadow-sm hover:shadow-xl hover:border-[#14B8A6]/50 transition-all flex flex-col">
+                    <div className="relative h-52 w-full overflow-hidden bg-[#0A2540]">
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        width={project.width}
+                        height={project.height}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#0A2540]/90 px-3 py-1 text-[11px] font-semibold text-[#14B8A6] backdrop-blur-sm border border-[#14B8A6]/35">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" />
+                        {project.status}
+                      </span>
+                    </div>
+
+                    <CardHeader className="pb-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <CardTitle className="text-xl text-[#0A2540]">
+                          {project.title}
+                        </CardTitle>
+                        <Link
+                          href="/contact"
+                          aria-label={`Request demo for ${project.title}`}
+                          className="rounded-full p-1.5 text-[#0A2540]/50 hover:bg-[#14B8A6]/15 hover:text-[#14B8A6] transition-colors"
+                        >
+                          <ArrowUpRight className="h-4 w-4" />
+                        </Link>
+                      </div>
+                      <p className="text-xs font-medium text-[#0A2540]/60">
+                        {project.clientType}
+                      </p>
                     </CardHeader>
-                    <CardContent>
-                      <p className="text-gray-600 mb-4">{project.description}</p>
-                      <div className="flex flex-wrap gap-2">
-                        {project.technologies.map((tech, i) => (
-                          <Badge key={i} variant="secondary">{tech}</Badge>
-                        ))}
+
+                    <CardContent className="flex flex-1 flex-col justify-between pt-2">
+                      <div>
+                        <p className="text-sm text-[#0A2540]/75 leading-relaxed mb-4">
+                          {project.description}
+                        </p>
+                        <div className="mb-4 inline-flex items-center gap-1.5 rounded-lg bg-[#F97316]/10 px-3 py-1.5 text-xs font-semibold text-[#F97316]">
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          <span>{project.outcome}</span>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4">
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.technologies.map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded-md bg-[#F1F5F9] px-2.5 py-1 text-[11px] font-medium text-[#0A2540]/80"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                        <Link
+                          href="/contact"
+                          className="text-xs font-semibold text-[#14B8A6] hover:underline"
+                        >
+                          Request Demo
+                        </Link>
                       </div>
                     </CardContent>
                   </Card>
@@ -79,11 +135,11 @@ export default function Portfolio() {
               ))}
             </div>
           </div>
-        </motion.section>
+        </section>
+
+        <CTA />
       </main>
-      <footer className="bg-gray-50 py-8 text-center text-gray-600">
-        <p>© 2024 SOFT DEAL. All rights reserved.</p>
-      </footer>
+      <Footer />
     </div>
   );
 }

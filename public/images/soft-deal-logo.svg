@@ -1,0 +1,17 @@
+<svg viewBox="0 0 320 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(4, 4) scale(0.92)">
+    <path d="M10 66H34V90H10V66Z" fill="#0A2540" />
+    <path d="M38 62L60 43V90H38V62Z" fill="#0A2540" />
+    <path d="M10 61L35 39H60L34 61H10Z" fill="#14B8A6" />
+    <path d="M64 41L88 61V71L64 90V41Z" fill="#14B8A6" />
+    <path d="M64 41L88 61V71L64 51V41Z" fill="#0D9488" />
+    <path d="M32 34L56 10L72 23L63 34H32Z" fill="#F97316" />
+    <path d="M56 10H88L72 23L56 10Z" fill="#FB923C" />
+    <path d="M72 23L88 10V36L72 23Z" fill="#F97316" />
+    <path d="M63 34L72 23L88 36V57L63 34Z" fill="#EA580C" />
+  </g>
+  <text x="108" y="64" font-family="Poppins, Arial, sans-serif" font-size="42" font-weight="600" letter-spacing="-0.8">
+    <tspan fill="#0A2540">Soft </tspan>
+    <tspan fill="#14B8A6">Deal</tspan>
+  </text>
+</svg>

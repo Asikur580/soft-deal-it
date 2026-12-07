@@ -1,111 +1,206 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { Code, LineChart, Shield, Smartphone, Cloud, Database, Bot, BrainCircuit } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+} from "@/components/ui/card";
+import {
+  BarChart3,
+  Store,
+  ShoppingCart,
+  Smartphone,
+  Globe,
+  Shield,
+} from "lucide-react";
 
 const services = [
   {
-    icon: <Code className="h-8 w-8 text-primary" />,
-    title: "Custom Software Development",
-    description: "Tailored software solutions designed to meet your business needs. From web applications to enterprise systems, we ensure scalability and maintainability.",
-    features: ["Full-stack Development", "API Integration", "Legacy System Modernization"]
+    icon: BarChart3,
+    title: "Sales Management Web Apps",
+    description:
+      "Custom sales web applications for invoicing, customer due ledgers, dealer orders, and real-time daily/monthly sales reporting.",
+    features: [
+      "Invoice & Due Ledger Tracking",
+      "Multi-Branch Sales Reports",
+      "PHP / Python / JS Backends",
+    ],
   },
   {
-    icon: <Smartphone className="h-8 w-8 text-primary" />,
-    title: "ECommerce Website Development",
-    description: "We create responsive, mobile-optimized eCommerce websites that provide excellent user experiences and drive growth for your business.",
-    features: ["iOS & Android Development", "Cross-platform Solutions", "Mobile UI/UX Design"]
+    icon: Store,
+    title: "Shop Management & POS",
+    description:
+      "Complete retail shop software with fast counter billing, stock alerts, supplier purchase logs, and profit/loss tracking.",
+    features: [
+      "Fast Counter POS Billing",
+      "Inventory & Low-Stock Alerts",
+      "Supplier & Expense Tracking",
+    ],
   },
   {
-    icon: <Cloud className="h-8 w-8 text-primary" />,
-    title: "API Development & Integration",
-    description: "We provide cloud solutions that enable seamless API integrations, improving scalability, flexibility, and system performance.",
-    features: ["Cloud Migration", "DevOps", "API Integration"]
+    icon: ShoppingCart,
+    title: "E-Commerce Systems",
+    description:
+      "High-converting custom e-commerce storefronts with smart catalog search, cart/checkout flows, and full merchant admin panels.",
+    features: [
+      "Responsive Storefront UI",
+      "Order & Delivery Lifecycle",
+      "Payment & Courier APIs",
+    ],
   },
   {
-    icon: <Database className="h-8 w-8 text-primary" />,
-    title: "Multi-Auth & User Management System",
-    description: "We build secure and scalable user management systems with multi-authentication methods to improve data security and user experience.",
-    features: ["User Authentication", "Role-Based Access", "Data Protection"]
+    icon: Smartphone,
+    title: "React Native Mobile Apps",
+    description:
+      "Cross-platform iOS and Android applications built with React Native and synced seamlessly with your web dashboards.",
+    features: [
+      "Single Codebase iOS & Android",
+      "Real-Time API Sync",
+      "Clean Native-Feel UX",
+    ],
   },
   {
-    icon: <Shield className="h-8 w-8 text-primary" />,
-    title: "Bug Fixing & Performance Optimization",
-    description: "We fix critical bugs and optimize your system’s performance to ensure smooth and reliable operation, improving user satisfaction.",
-    features: ["Bug Fixes", "Performance Tuning", "System Monitoring"]
+    icon: Globe,
+    title: "Custom Business Websites",
+    description:
+      "Modern, fast-loading company websites and landing pages engineered with Next.js, React, PHP, or Python.",
+    features: [
+      "SEO-Optimized Structure",
+      "Responsive Across All Devices",
+      "Custom CMS & Admin Controls",
+    ],
   },
   {
-    icon: <BrainCircuit className="h-8 w-8 text-primary" />,
-    title: "SaaS (Software as a Service) Development",
-    description: "We build innovative SaaS solutions, enabling businesses to automate processes, improve efficiency, and scale operations.",
-    features: ["Subscription-Based Models", "Cloud-Native Solutions", "Scalable Architecture"]
-  }
+    icon: Shield,
+    title: "API Integration & Optimization",
+    description:
+      "Secure REST/GraphQL integrations, bug fixing, database tuning, and ongoing maintenance across PHP, JavaScript, and Python.",
+    features: [
+      "Bug Fixes & Speed Tuning",
+      "Role-Based Multi-Auth",
+      "24/7 Production Support",
+    ],
+  },
 ];
 
+interface ServicesProps {
+  theme?: "light" | "dark";
+}
 
-export default function Services() {
+export default function Services({ theme = "light" }: ServicesProps) {
+  const isDark = theme === "dark";
+
   return (
-    <section id="services" className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+    <section
+      id="services-catalog"
+      className={`relative py-20 sm:py-24 overflow-hidden ${
+        isDark ? "bg-[#0A2540] text-[#F1F5F9]" : "bg-[#F1F5F9] text-[#0A2540]"
+      }`}
+    >
+      {isDark && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_50%,rgba(20,184,166,0.14),transparent_72%)]"
+        />
+      )}
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-14">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-              Our Services
+            {isDark && (
+              <span className="inline-block mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#14B8A6]">
+                What We Build
+              </span>
+            )}
+            <h2
+              className={`text-3xl sm:text-4xl font-bold mb-4 ${
+                isDark ? "text-[#F1F5F9]" : "text-[#0A2540]"
+              }`}
+            >
+              Our <span className="text-[#14B8A6]">Services</span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              We offer a comprehensive range of software solutions to help your business thrive
-              in the digital landscape. Our expertise spans across multiple domains and technologies.
+            <p
+              className={`text-base sm:text-lg max-w-2xl mx-auto ${
+                isDark ? "text-[#F1F5F9]/75" : "text-[#0A2540]/75"
+              }`}
+            >
+              Production-ready business software, custom websites, and mobile
+              apps tailored to your exact workflow.
             </p>
           </motion.div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-            >
-              <Card className="h-full hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <div className="mb-4">{service.icon}</div>
-                  <CardTitle className="text-xl mb-2">{service.title}</CardTitle>
-                  <CardDescription className="text-base">{service.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2">
-                    {service.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-center text-sm text-gray-600">
-                        <span className="w-1.5 h-1.5 bg-primary rounded-full mr-2"></span>
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.map((service, index) => {
+            const Icon = service.icon;
+            return (
+              <motion.div
+                key={service.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
+                viewport={{ once: true }}
+              >
+                <Card
+                  className={`h-full transition-all duration-300 ${
+                    isDark
+                      ? "rounded-2xl border-[#14B8A6]/20 bg-[#061729]/80 text-[#F1F5F9] backdrop-blur-md hover:border-[#14B8A6]/60 hover:shadow-[0_12px_36px_rgba(20,184,166,0.2)]"
+                      : "bg-white border-slate-200 hover:shadow-lg"
+                  }`}
+                >
+                  <CardHeader>
+                    <div
+                      className={`mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl ${
+                        isDark
+                          ? "bg-[#14B8A6]/15 text-[#14B8A6] ring-1 ring-[#14B8A6]/35"
+                          : "bg-[#14B8A6]/15 text-[#14B8A6]"
+                      }`}
+                    >
+                      <Icon className="h-6 w-6" />
+                    </div>
+                    <CardTitle
+                      className={`text-xl mb-2 ${
+                        isDark ? "text-[#F1F5F9]" : "text-[#0A2540]"
+                      }`}
+                    >
+                      {service.title}
+                    </CardTitle>
+                    <CardDescription
+                      className={`text-sm leading-relaxed ${
+                        isDark ? "text-[#F1F5F9]/70" : "text-[#0A2540]/75"
+                      }`}
+                    >
+                      {service.description}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-2">
+                      {service.features.map((feature) => (
+                        <li
+                          key={feature}
+                          className={`flex items-center text-sm ${
+                            isDark ? "text-[#F1F5F9]/85" : "text-[#0A2540]/80"
+                          }`}
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full mr-2.5 bg-[#F97316] shadow-[0_0_8px_rgba(249,115,22,0.75)]" />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            );
+          })}
         </div>
-
-        {/* <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="text-center mt-16"
-        >
-          <Button size="lg" variant="outline">
-            View All Services
-          </Button>
-        </motion.div> */}
       </div>
     </section>
   );

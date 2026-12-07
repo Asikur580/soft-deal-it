@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -15,104 +16,244 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, CheckCircle2, ArrowRight } from "lucide-react";
+
+const projectTypes = [
+  "Sales Management Demo",
+  "Shop Management / POS Demo",
+  "E-Commerce System Demo",
+  "Custom Web Application (PHP / Python / JS)",
+  "React Native Mobile App",
+  "Business Website",
+];
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Invalid email address"),
+  projectType: z.string().min(1, "Please select a project or demo type"),
   message: z.string().min(10, "Message must be at least 10 characters"),
 });
 
-export default function Contact() {
+interface ContactProps {
+  theme?: "light" | "dark";
+}
+
+export default function Contact({ theme = "light" }: ContactProps) {
+  const isDark = theme === "dark";
+  const [submitted, setSubmitted] = useState(false);
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: "",
       email: "",
+      projectType: projectTypes[0],
       message: "",
     },
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
-    // Handle form submission
+    setSubmitted(true);
+    form.reset({
+      name: "",
+      email: "",
+      projectType: projectTypes[0],
+      message: "",
+    });
   }
 
   return (
-    <section id="contact" className="py-20">
+    <section
+      id="contact"
+      className={`py-16 sm:py-20 ${
+        isDark ? "bg-[#0A2540] text-[#F1F5F9]" : "bg-white text-[#0A2540]"
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left: Get in Touch + Contact Details */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
+            className="lg:col-span-5"
           >
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-8">
-              Get in Touch
+            <span className="inline-block mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#14B8A6]">
+              Request a Demo or Quote
+            </span>
+            <h2
+              className={`text-3xl sm:text-4xl font-bold mb-3 ${
+                isDark ? "text-[#F1F5F9]" : "text-[#0A2540]"
+              }`}
+            >
+              Let&apos;s Work <span className="text-[#14B8A6]">Together</span>
             </h2>
-            <div className="space-y-6">
-              <div className="flex items-center space-x-4">
-                <Mail className="h-6 w-6 text-primary" />
-                <span className="text-gray-600">contact@softdeal.com</span>
-              </div>
-              <div className="flex items-center space-x-4">
-                <Phone className="h-6 w-6 text-primary" />
-                <span className="text-gray-600">01824580580</span>
-              </div>
-              <div className="flex items-center space-x-4">
-                <MapPin className="h-6 w-6 text-primary" />
-                <span className="text-gray-600">
-                  Rajshahi, Bangladesh
-                </span>
-              </div>
+            <p
+              className={`mb-8 text-sm sm:text-base max-w-md leading-relaxed ${
+                isDark ? "text-[#F1F5F9]/75" : "text-[#0A2540]/75"
+              }`}
+            >
+              Want a live demo of our Sales Management, Shop Management, or
+              E-Commerce systems—or a custom web/mobile build? Reach out today.
+            </p>
+            <div className="space-y-4">
+              {[
+                { icon: Mail, text: "contact@softdeal.com" },
+                { icon: Phone, text: "01824580580" },
+                { icon: MapPin, text: "Rajshahi, Bangladesh" },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.text} className="flex items-center space-x-3.5">
+                    <div
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl ${
+                        isDark
+                          ? "bg-[#14B8A6]/15 text-[#14B8A6] ring-1 ring-[#14B8A6]/35"
+                          : "bg-[#14B8A6]/15 text-[#14B8A6]"
+                      }`}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </div>
+                    <span
+                      className={`text-sm font-medium ${
+                        isDark ? "text-[#F1F5F9]/90" : "text-[#0A2540]/85"
+                      }`}
+                    >
+                      {item.text}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </motion.div>
 
+          {/* Right: Demo & Project Inquiry Form */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
+            className={`lg:col-span-7 ${
+              isDark
+                ? "rounded-2xl border border-[#14B8A6]/25 bg-[#061729]/85 p-6 sm:p-8 backdrop-blur-md shadow-[0_14px_40px_rgba(0,0,0,0.4)]"
+                : "rounded-2xl border border-slate-200 bg-[#F1F5F9]/50 p-6 sm:p-8"
+            }`}
           >
+            {submitted && (
+              <div
+                className={`mb-6 flex items-center gap-2 rounded-xl px-4 py-3 text-sm ${
+                  isDark
+                    ? "border border-[#14B8A6]/40 bg-[#14B8A6]/15 text-[#F1F5F9]"
+                    : "bg-teal-50 text-teal-800"
+                }`}
+              >
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#14B8A6]" />
+                <span>Thank you! Your inquiry has been received.</span>
+              </div>
+            )}
+
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className={isDark ? "text-[#F1F5F9]" : ""}>
+                          Name
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="Your name"
+                            className={
+                              isDark
+                                ? "border-[#14B8A6]/25 bg-[#0A2540]/90 text-[#F1F5F9] placeholder:text-[#F1F5F9]/45 focus-visible:ring-[#14B8A6]"
+                                : "bg-white"
+                            }
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className={isDark ? "text-[#F1F5F9]" : ""}>
+                          Email
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="Your email"
+                            className={
+                              isDark
+                                ? "border-[#14B8A6]/25 bg-[#0A2540]/90 text-[#F1F5F9] placeholder:text-[#F1F5F9]/45 focus-visible:ring-[#14B8A6]"
+                                : "bg-white"
+                            }
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
                 <FormField
                   control={form.control}
-                  name="name"
+                  name="projectType"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Name</FormLabel>
+                      <FormLabel className={isDark ? "text-[#F1F5F9]" : ""}>
+                        Interested In
+                      </FormLabel>
                       <FormControl>
-                        <Input placeholder="Your name" {...field} />
+                        <select
+                          {...field}
+                          className={`flex h-9 w-full rounded-md border px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 ${
+                            isDark
+                              ? "border-[#14B8A6]/25 bg-[#0A2540]/90 text-[#F1F5F9] focus-visible:ring-[#14B8A6]"
+                              : "border-input bg-white text-[#0A2540] focus-visible:ring-ring"
+                          }`}
+                        >
+                          {projectTypes.map((type) => (
+                            <option
+                              key={type}
+                              value={type}
+                              className={isDark ? "bg-[#0A2540] text-[#F1F5F9]" : ""}
+                            >
+                              {type}
+                            </option>
+                          ))}
+                        </select>
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Email</FormLabel>
-                      <FormControl>
-                        <Input placeholder="Your email" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+
                 <FormField
                   control={form.control}
                   name="message"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Message</FormLabel>
+                      <FormLabel className={isDark ? "text-[#F1F5F9]" : ""}>
+                        Project Details
+                      </FormLabel>
                       <FormControl>
                         <Textarea
-                          placeholder="Your message"
-                          className="min-h-[120px]"
+                          placeholder="Tell us about your business or the demo you'd like to see..."
+                          className={`min-h-[100px] ${
+                            isDark
+                              ? "border-[#14B8A6]/25 bg-[#0A2540]/90 text-[#F1F5F9] placeholder:text-[#F1F5F9]/45 focus-visible:ring-[#14B8A6]"
+                              : "bg-white"
+                          }`}
                           {...field}
                         />
                       </FormControl>
@@ -120,9 +261,20 @@ export default function Contact() {
                     </FormItem>
                   )}
                 />
-                <Button type="submit" className="w-full">
-                  Send Message
-                </Button>
+                {isDark ? (
+                  <button
+                    type="submit"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F97316] px-7 py-2.5 text-sm font-semibold text-white shadow-[0_0_22px_rgba(249,115,22,0.45)] hover:bg-[#EA580C] hover:shadow-[0_0_28px_rgba(249,115,22,0.7)] transition-all"
+                  >
+                    <span>Send Message</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                ) : (
+                  <Button type="submit" className="bg-[#F97316] hover:bg-[#EA580C] text-white rounded-full px-7">
+                    Send Message
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                )}
               </form>
             </Form>
           </motion.div>

@@ -1,0 +1,148 @@
+"use client";
+
+import { motion } from "framer-motion";
+import Image from "next/image";
+import { Code2, Smartphone, CheckCircle2 } from "lucide-react";
+
+const webFeatures = [
+  "Sales Management Web Applications",
+  "Shop Management & POS Systems",
+  "Custom E-Commerce Storefronts",
+  "PHP (Laravel), Python (Django / FastAPI)",
+  "JavaScript (Next.js, React, Node.js)",
+];
+
+const mobileFeatures = [
+  "React Native iOS & Android Apps",
+  "Custom Business Websites",
+  "Admin Dashboards & Inventory Sync",
+  "REST API & Payment Integration",
+  "Ongoing Maintenance & 24/7 Support",
+];
+
+export default function WhatWeDo() {
+  return (
+    <section id="services" className="bg-white py-20 text-[#0A2540]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45 }}
+          className="text-center mb-14"
+        >
+          <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-[#14B8A6]">
+            Our Services
+          </span>
+          <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-[#0A2540]">
+            What We Do
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-[#0A2540]/70">
+            We build custom web applications, websites, and React Native mobile
+            apps across PHP, JavaScript, and Python frameworks.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          {/* Card 1: Custom Web Applications */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="rounded-2xl border border-slate-200 bg-[#F1F5F9]/60 p-6 sm:p-8 shadow-sm hover:shadow-md hover:border-[#14B8A6]/50 transition-all"
+          >
+            <div className="flex items-start gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0A2540] text-[#14B8A6] shadow-sm">
+                <Code2 className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-[#0A2540]">
+                  Custom Web Applications
+                </h3>
+                <p className="text-sm text-[#0A2540]/65">
+                  Sales, Shop POS &amp; E-Commerce Systems
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
+              <ul className="space-y-3 sm:col-span-6">
+                {webFeatures.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-2.5 text-sm font-medium text-[#0A2540]/85"
+                  >
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#14B8A6]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="sm:col-span-6">
+                <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md">
+                  <Image
+                    src="/images/service-web.jpg"
+                    alt="Custom web application dashboard on MacBook Pro"
+                    width={880}
+                    height={690}
+                    className="h-44 sm:h-48 w-full object-cover transition-transform duration-500 hover:scale-105"
+                  />
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Card 2: Websites & React Native Mobile Apps */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="rounded-2xl border border-slate-200 bg-[#F1F5F9]/60 p-6 sm:p-8 shadow-sm hover:shadow-md hover:border-[#14B8A6]/50 transition-all"
+          >
+            <div className="flex items-start gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0A2540] text-[#14B8A6] shadow-sm">
+                <Smartphone className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-[#0A2540]">
+                  Websites &amp; React Native Apps
+                </h3>
+                <p className="text-sm text-[#0A2540]/65">
+                  Cross-Platform Mobile &amp; Business Sites
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
+              <ul className="space-y-3 sm:col-span-6">
+                {mobileFeatures.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-2.5 text-sm font-medium text-[#0A2540]/85"
+                  >
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#14B8A6]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="sm:col-span-6">
+                <div className="overflow-hidden rounded-xl border border-slate-200 bg-[#0A2540] shadow-md">
+                  <Image
+                    src="/images/service-mobile.jpg"
+                    alt="React Native Android and iOS mobile app showcase"
+                    width={546}
+                    height={580}
+                    className="h-44 sm:h-48 w-full object-cover transition-transform duration-500 hover:scale-105"
+                  />
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}

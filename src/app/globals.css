@@ -3,12 +3,16 @@
 @tailwind utilities;
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Poppins', var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .bg-grid-dots {
+    background-image: radial-gradient(rgba(20, 184, 166, 0.28) 1px, transparent 1px);
+    background-size: 10px 10px;
   }
 }
 
