@@ -9,7 +9,7 @@ import PageHeader from "@/components/layout/page-header";
 import CTA from "@/components/sections/cta";
 import Footer from "@/components/layout/footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
 import { agencyProjects, type ProjectCategory } from "@/lib/projects-data";
 
 type FilterCategory = "All" | ProjectCategory;
@@ -88,8 +88,8 @@ export default function Portfolio() {
                           {project.title}
                         </CardTitle>
                         <Link
-                          href="/contact"
-                          aria-label={`Request demo for ${project.title}`}
+                          href={project.solutionHref ?? "/contact"}
+                          aria-label={`View details for ${project.title}`}
                           className="rounded-full p-1.5 text-[#0A2540]/50 hover:bg-[#14B8A6]/15 hover:text-[#14B8A6] transition-colors"
                         >
                           <ArrowUpRight className="h-4 w-4" />
@@ -102,9 +102,13 @@ export default function Portfolio() {
 
                     <CardContent className="flex flex-1 flex-col justify-between pt-2">
                       <div>
-                        <p className="text-sm text-[#0A2540]/75 leading-relaxed mb-4">
+                        <p className="text-sm text-[#0A2540]/75 leading-relaxed mb-3">
                           {project.description}
                         </p>
+                        <div className="mb-3 rounded-lg bg-[#F1F5F9] px-3 py-2 text-xs text-[#0A2540]/85 flex items-start gap-2">
+                          <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#14B8A6]" />
+                          <span>{project.beforeAfter}</span>
+                        </div>
                         <div className="mb-4 inline-flex items-center gap-1.5 rounded-lg bg-[#F97316]/10 px-3 py-1.5 text-xs font-semibold text-[#F97316]">
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           <span>{project.outcome}</span>
@@ -123,10 +127,10 @@ export default function Portfolio() {
                           ))}
                         </div>
                         <Link
-                          href="/contact"
+                          href={project.solutionHref ?? "/contact"}
                           className="text-xs font-semibold text-[#14B8A6] hover:underline"
                         >
-                          Request Demo
+                          View Solution →
                         </Link>
                       </div>
                     </CardContent>

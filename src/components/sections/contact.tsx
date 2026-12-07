@@ -16,7 +16,8 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, Phone, MapPin, CheckCircle2, ArrowRight } from "lucide-react";
+import { Mail, Phone, MapPin, CheckCircle2, ArrowRight, MessageCircle } from "lucide-react";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const projectTypes = [
   "Sales Management Demo",
@@ -261,20 +262,38 @@ export default function Contact({ theme = "light" }: ContactProps) {
                     </FormItem>
                   )}
                 />
-                {isDark ? (
-                  <button
-                    type="submit"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F97316] px-7 py-2.5 text-sm font-semibold text-white shadow-[0_0_22px_rgba(249,115,22,0.45)] hover:bg-[#EA580C] hover:shadow-[0_0_28px_rgba(249,115,22,0.7)] transition-all"
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  {isDark ? (
+                    <button
+                      type="submit"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F97316] px-7 py-2.5 text-sm font-semibold text-white shadow-[0_0_22px_rgba(249,115,22,0.45)] hover:bg-[#EA580C] hover:shadow-[0_0_28px_rgba(249,115,22,0.7)] transition-all"
+                    >
+                      <span>Send Message</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  ) : (
+                    <Button type="submit" className="bg-[#F97316] hover:bg-[#EA580C] text-white rounded-full px-7">
+                      Send Message
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  )}
+
+                  <a
+                    href={buildWhatsAppUrl(
+                      `Hi Soft Deal, I'm interested in: ${form.watch("projectType")}.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all ${
+                      isDark
+                        ? "border border-[#14B8A6]/45 bg-[#0A2540] text-[#14B8A6] hover:bg-[#14B8A6]/15"
+                        : "border border-[#14B8A6] text-[#0A2540] hover:bg-[#14B8A6]/10"
+                    }`}
                   >
-                    <span>Send Message</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-                ) : (
-                  <Button type="submit" className="bg-[#F97316] hover:bg-[#EA580C] text-white rounded-full px-7">
-                    Send Message
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                )}
+                    <MessageCircle className="h-4 w-4" />
+                    <span>Chat on WhatsApp</span>
+                  </a>
+                </div>
               </form>
             </Form>
           </motion.div>

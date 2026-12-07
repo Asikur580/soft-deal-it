@@ -7,33 +7,65 @@ export default function Footer() {
     <footer className="border-t border-white/10 bg-[#061729] text-[#F1F5F9]/80">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          <div className="md:col-span-5 space-y-4">
-            <SoftDealLogo
-              theme="dark"
-              size="md"
-              subtitle="Software & Digital Agency"
-            />
+          <div className="md:col-span-4 space-y-4">
+            <Link href="/" className="group inline-flex items-center">
+              <SoftDealLogo
+                theme="dark"
+                size="lg"
+                subtitle="Software & Digital Agency"
+              />
+            </Link>
             <p className="max-w-sm text-sm text-[#F1F5F9]/70 leading-relaxed">
-              Full-cycle software, web, mobile app, and SaaS engineering studio
+              Full-cycle software, web, React Native, and SaaS engineering studio
               helping startups and enterprises launch scalable digital products.
             </p>
           </div>
 
           <div className="md:col-span-3 space-y-3">
             <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#14B8A6]">
-              Company
+              Solutions
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/" className="hover:text-[#14B8A6] transition-colors">
-                  Home
+                <Link
+                  href="/solutions/sales-management"
+                  className="hover:text-[#14B8A6] transition-colors"
+                >
+                  Sales Management App
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-[#14B8A6] transition-colors">
-                  Services
+                <Link
+                  href="/solutions/shop-management"
+                  className="hover:text-[#14B8A6] transition-colors"
+                >
+                  Shop Management &amp; POS
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/solutions/ecommerce"
+                  className="hover:text-[#14B8A6] transition-colors"
+                >
+                  Custom E-Commerce
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services"
+                  className="hover:text-[#14B8A6] transition-colors"
+                >
+                  All Services &amp; Pricing
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-2 space-y-3">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#14B8A6]">
+              Company
+            </h3>
+            <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/portfolio" className="hover:text-[#14B8A6] transition-colors">
                   Portfolio
@@ -57,7 +89,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="md:col-span-4 space-y-3">
+          <div className="md:col-span-3 space-y-3">
             <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#14B8A6]">
               Contact
             </h3>
@@ -92,7 +124,7 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} Soft Deal. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link href="/contact" className="hover:text-[#14B8A6] transition-colors">
-              Get a Quote
+              Book Free Demo
             </Link>
             <span>•</span>
             <span>Modern • Fast • Secure • Scalable</span>

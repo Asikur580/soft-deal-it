@@ -2,11 +2,13 @@ export type ProjectCategory = "Web Apps" | "E-Commerce" | "Mobile Apps";
 
 export interface AgencyProject {
   slug: string;
+  solutionHref?: string;
   title: string;
   clientType: string;
   category: ProjectCategory;
   status: string;
   outcome: string;
+  beforeAfter: string;
   description: string;
   technologies: string[];
   image: string;
@@ -18,11 +20,13 @@ export interface AgencyProject {
 export const agencyProjects: AgencyProject[] = [
   {
     slug: "sales-management-system-retail-wholesale",
+    solutionHref: "/solutions/sales-management",
     title: "Sales Management System (v1)",
     clientType: "Wholesale & Distribution Client",
     category: "Web Apps",
     status: "Live in Client Use",
     outcome: "Invoicing, Stock & Due Ledger",
+    beforeAfter: "Replaced paper billing & manual due books with instant digital invoices",
     description:
       "Custom web application built for daily billing, customer due/ledger tracking, purchase records, and real-time sales reporting.",
     technologies: ["PHP", "Laravel", "JavaScript", "MySQL"],
@@ -33,11 +37,13 @@ export const agencyProjects: AgencyProject[] = [
   },
   {
     slug: "sales-management-system-field-operations",
+    solutionHref: "/solutions/sales-management",
     title: "Sales Management System (v2)",
     clientType: "Multi-Branch Sales Client",
     category: "Web Apps",
     status: "Live in Client Use",
     outcome: "Order Pipeline & Team Tracking",
+    beforeAfter: "Unified scattered Excel sheets into one live multi-branch dashboard",
     description:
       "Second deployed sales web platform handling dealer orders, field-sales collection tracking, role-based access, and monthly analytics.",
     technologies: ["Python", "Django", "React", "PostgreSQL"],
@@ -48,11 +54,13 @@ export const agencyProjects: AgencyProject[] = [
   },
   {
     slug: "shop-management-pos-system",
+    solutionHref: "/solutions/shop-management",
     title: "Shop Management System",
     clientType: "Retail Store Client",
     category: "Web Apps",
     status: "Live in Client Use",
     outcome: "POS Billing & Inventory Control",
+    beforeAfter: "Cut counter checkout time & eliminated unexpected stock-outs",
     description:
       "Complete shop management software featuring fast counter billing, supplier & purchase logs, low-stock alerts, and profit/loss summaries.",
     technologies: ["PHP", "JavaScript", "Laravel", "MySQL"],
@@ -63,11 +71,13 @@ export const agencyProjects: AgencyProject[] = [
   },
   {
     slug: "custom-ecommerce-system",
+    solutionHref: "/solutions/ecommerce",
     title: "Custom E-Commerce System",
     clientType: "Online Retail Client",
     category: "E-Commerce",
     status: "Live in Client Use",
     outcome: "Storefront, Cart & Admin Panel",
+    beforeAfter: "Moved from manual inbox orders to 24/7 automated storefront checkout",
     description:
       "End-to-end e-commerce platform with responsive product catalog, cart & checkout flow, order lifecycle tracking, and merchant dashboard.",
     technologies: ["JavaScript", "Next.js", "Node.js", "PostgreSQL"],
@@ -78,11 +88,13 @@ export const agencyProjects: AgencyProject[] = [
   },
   {
     slug: "react-native-commerce-companion",
+    solutionHref: "/solutions/ecommerce",
     title: "Mobile Commerce & Order App",
     clientType: "Cross-Platform Solution",
     category: "Mobile Apps",
     status: "iOS & Android Ready",
     outcome: "React Native + REST APIs",
+    beforeAfter: "Synced live store stock & orders directly to iOS and Android devices",
     description:
       "Cross-platform React Native mobile application synced with web inventory and order APIs for real-time customer ordering.",
     technologies: ["React Native", "JavaScript", "Python", "FastAPI"],
@@ -93,11 +105,13 @@ export const agencyProjects: AgencyProject[] = [
   },
   {
     slug: "custom-business-website-suite",
+    solutionHref: "/contact",
     title: "Corporate & Agency Web Platform",
     clientType: "Business Websites",
     category: "Web Apps",
     status: "Fast & SEO Ready",
     outcome: "Modern Responsive UI",
+    beforeAfter: "Turned static business profiles into lead-capturing digital storefronts",
     description:
       "Custom-engineered corporate websites and admin portals built for high conversion, fast load speeds, and clean maintainability.",
     technologies: ["Next.js", "JavaScript", "PHP", "Tailwind CSS"],

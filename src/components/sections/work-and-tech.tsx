@@ -98,14 +98,17 @@ export default function WorkAndTech() {
                       </span>
                     </div>
                     <div className="mt-2.5 flex items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold text-[#F1F5F9] truncate">
-                        {project.title}
-                      </span>
                       <Link
-                        href="#contact"
+                        href={project.solutionHref ?? "/portfolio"}
+                        className="font-semibold text-[#F1F5F9] hover:text-[#14B8A6] truncate transition-colors"
+                      >
+                        {project.title}
+                      </Link>
+                      <Link
+                        href={project.solutionHref ?? "#contact"}
                         className="shrink-0 text-[10px] font-semibold text-[#F97316] hover:underline"
                       >
-                        Demo →
+                        View Demo →
                       </Link>
                     </div>
                     <p className="mt-1 text-[11px] text-[#F1F5F9]/65 truncate">

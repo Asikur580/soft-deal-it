@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import WhatsAppWidget from "@/components/layout/whatsapp-widget";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -14,9 +15,48 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Soft Deal — Professional Business Website & Software Design",
+  metadataBase: new URL("https://softdealit.com"),
+  title: {
+    default: "Soft Deal — Custom Web Apps, Shop POS, E-Commerce & Mobile Apps",
+    template: "%s | Soft Deal",
+  },
   description:
-    "Modern digital layouts, custom software, SEO & growth, and e-commerce solutions for startups and companies.",
+    "Soft Deal builds custom Sales Management, Shop Management POS, E-Commerce systems, business websites, and React Native apps using PHP, JavaScript, and Python.",
+  keywords: [
+    "Soft Deal",
+    "Sales Management Software",
+    "Shop Management POS",
+    "E-Commerce Development",
+    "Custom Web Application",
+    "React Native App Development",
+    "PHP Laravel Developer",
+    "Python Django FastAPI",
+    "Next.js Agency Bangladesh",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: "Soft Deal",
+    title: "Soft Deal — Custom Web Apps, Shop POS & E-Commerce Solutions",
+    description:
+      "Production-proven Sales Management, Shop Management, E-Commerce systems, and React Native apps built for growing businesses.",
+    images: [
+      {
+        url: "/images/hero-devices.jpg",
+        width: 1376,
+        height: 768,
+        alt: "Soft Deal web and mobile software studio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Soft Deal — Custom Web Apps, Shop POS & E-Commerce Solutions",
+    description:
+      "Custom web applications, React Native mobile apps, and business websites powered by PHP, JavaScript & Python.",
+    images: ["/images/hero-devices.jpg"],
+  },
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -47,6 +87,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} font-poppins antialiased`}
       >
         {children}
+        <WhatsAppWidget />
       </body>
     </html>
   );

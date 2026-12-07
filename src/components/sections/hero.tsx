@@ -34,7 +34,7 @@ export default function Hero() {
             {/* Refined Brand Pill */}
             <div className="inline-flex items-center gap-2.5 rounded-full border border-[#14B8A6]/35 bg-[#14B8A6]/10 px-3.5 py-1.5 backdrop-blur-md shadow-[0_0_20px_rgba(20,184,166,0.12)]">
               <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#F8FAFC] p-0.5 shadow-sm">
-                <SoftDealMark className="h-4 w-4" />
+                <SoftDealMark theme="light" className="h-4 w-4" />
               </span>
               <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#14B8A6]">
                 Soft Deal • Est. 2024

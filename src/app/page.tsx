@@ -1,10 +1,13 @@
 import Navbar from "@/components/layout/navbar";
 import Hero from "@/components/sections/hero";
 import WhatWeDo from "@/components/sections/what-we-do";
+import WorkAndTech from "@/components/sections/work-and-tech";
+import Pricing from "@/components/sections/pricing";
 import AboutAgency from "@/components/sections/about-agency";
 import Process from "@/components/sections/process";
-import WorkAndTech from "@/components/sections/work-and-tech";
 import Testimonials from "@/components/sections/testimonials";
+import FAQ from "@/components/sections/faq";
+import CTA from "@/components/sections/cta";
 import Contact from "@/components/sections/contact";
 import Footer from "@/components/layout/footer";
 
@@ -15,10 +18,13 @@ export default function Home() {
       <main>
         <Hero />
         <WhatWeDo />
+        <WorkAndTech />
+        <Pricing />
         <AboutAgency />
         <Process />
-        <WorkAndTech />
         <Testimonials theme="light" />
+        <FAQ />
+        <CTA />
         <Contact theme="dark" />
       </main>
       <Footer />
