@@ -17,8 +17,9 @@ export default function Footer() {
               />
             </Link>
             <p className="max-w-sm text-sm text-[#F1F5F9]/70 leading-relaxed">
-              Full-cycle software, web, React Native, and SaaS engineering studio
-              helping startups and enterprises launch scalable digital products.
+              Soft Deal IT is a full-cycle software, web, React Native, and SaaS
+              engineering agency helping startups and enterprises launch scalable
+              digital products.
             </p>
             <div className="flex items-center gap-3 pt-1">
               <a

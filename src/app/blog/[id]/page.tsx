@@ -1,6 +1,5 @@
-"use client";
-
-import { useParams } from "next/navigation";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/layout/navbar";
@@ -9,10 +8,36 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { CalendarDays, Clock, ChevronLeft, ArrowRight } from "lucide-react";
 import { blogPosts } from "@/lib/blog-data";
 
-export default function BlogPostPage() {
-  const params = useParams<{ id: string }>();
-  const post =
-    blogPosts.find((p) => p.slug === params?.id) ?? blogPosts[0];
+export function generateStaticParams() {
+  return blogPosts.map((post) => ({ id: post.slug }));
+}
+
+export function generateMetadata({
+  params,
+}: {
+  params: { id: string };
+}): Metadata {
+  const post = blogPosts.find((p) => p.slug === params.id);
+  if (!post) return {};
+  return {
+    title: post.title,
+    description: post.excerpt,
+    openGraph: {
+      title: `${post.title} | Soft Deal`,
+      description: post.excerpt,
+      images: [post.image],
+    },
+  };
+}
+
+export default function BlogPostPage({
+  params,
+}: {
+  params: { id: string };
+}) {
+  const post = blogPosts.find((p) => p.slug === params.id);
+  if (!post) notFound();
+
   const relatedPosts = blogPosts
     .filter((p) => p.slug !== post.slug)
     .slice(0, 2);

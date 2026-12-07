@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import WhatsAppWidget from "@/components/layout/whatsapp-widget";
+import { siteConfig } from "@/lib/site-config";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -14,18 +15,23 @@ const geistMono = localFont({
   weight: "100 900",
 });
 
-import { siteConfig } from "@/lib/site-config";
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.domain),
+  alternates: {
+    canonical: "./",
+  },
   title: {
-    default: "Soft Deal — Custom Web Apps, Shop POS, E-Commerce & Mobile Apps",
-    template: "%s | Soft Deal",
+    default: "Soft Deal IT — Custom Web Apps, Shop POS, E-Commerce & Mobile Apps",
+    template: "%s | Soft Deal IT",
   },
   description:
-    "Soft Deal builds custom Sales Management, Shop Management POS, E-Commerce systems, business websites, and React Native apps using PHP, JavaScript, and Python.",
+    "Soft Deal IT (Soft Deal) builds custom Sales Management, Shop Management POS, E-Commerce systems, business websites, and React Native mobile apps using PHP, JavaScript, and Python.",
   keywords: [
+    "Soft Deal IT",
     "Soft Deal",
+    "Soft Deal IT Bangladesh",
+    "Soft Deal IT Rajshahi",
+    "softdealit.com",
     "Sales Management Software",
     "Shop Management POS",
     "E-Commerce Development",
@@ -39,22 +45,22 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "/",
-    siteName: "Soft Deal",
-    title: "Soft Deal — Custom Web Apps, Shop POS & E-Commerce Solutions",
+    siteName: "Soft Deal IT",
+    title: "Soft Deal IT — Custom Web Apps, Shop POS & E-Commerce Solutions",
     description:
-      "Production-proven Sales Management, Shop Management, E-Commerce systems, and React Native apps built for growing businesses.",
+      "Production-proven Sales Management, Shop Management, E-Commerce systems, and React Native apps built by Soft Deal IT for growing businesses.",
     images: [
       {
         url: "/images/hero-devices.jpg",
         width: 1376,
         height: 768,
-        alt: "Soft Deal web and mobile software studio",
+        alt: "Soft Deal IT web and mobile software studio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Soft Deal — Custom Web Apps, Shop POS & E-Commerce Solutions",
+    title: "Soft Deal IT — Custom Web Apps, Shop POS & E-Commerce Solutions",
     description:
       "Custom web applications, React Native mobile apps, and business websites powered by PHP, JavaScript & Python.",
     images: ["/images/hero-devices.jpg"],
@@ -70,6 +76,38 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: siteConfig.name,
+  alternateName: siteConfig.shortName,
+  url: siteConfig.domain,
+  logo: `${siteConfig.domain}/icon-512.png`,
+  image: `${siteConfig.domain}/images/hero-devices.jpg`,
+  description:
+    "Soft Deal IT is a software and digital agency building custom web applications, Sales Management, Shop Management POS, E-Commerce platforms, and React Native mobile apps.",
+  foundingDate: "2024",
+  email: siteConfig.email,
+  telephone: siteConfig.internationalPhone,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Rajshahi",
+    addressCountry: "BD",
+  },
+  areaServed: ["BD", "Worldwide"],
+  knowsAbout: [
+    "PHP",
+    "Laravel",
+    "JavaScript",
+    "Next.js",
+    "React",
+    "React Native",
+    "Python",
+    "Django",
+    "FastAPI",
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -83,6 +121,10 @@ export default function RootLayout({
         <link
           href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
           rel="stylesheet"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body

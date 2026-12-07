@@ -95,17 +95,18 @@ export default function AboutAgency() {
               About Our Agency
             </span>
             <h2 className="mt-2 text-3xl font-bold text-[#0A2540]">
-              Soft Deal
+              Soft Deal IT
             </h2>
             <p className="mt-1 text-sm font-medium text-[#0A2540]/65">
               Custom Web Applications, Websites &amp; React Native Apps (Since 2024)
             </p>
 
             <p className="mt-4 text-sm sm:text-base text-[#0A2540]/80 leading-relaxed">
-              With 10+ satisfied clients, we build practical, battle-tested
-              software using PHP, JavaScript, Python, and React Native. Our
-              delivered Sales Management, Shop Management, and E-Commerce systems
-              are actively used by businesses every day.
+              At <strong className="text-[#0A2540]">Soft Deal IT</strong>, with
+              10+ satisfied clients, we build practical, battle-tested software
+              using PHP, JavaScript, Python, and React Native. Our delivered
+              Sales Management, Shop Management, and E-Commerce systems are
+              actively used by businesses every day.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
