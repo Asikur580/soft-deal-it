@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import Navbar from "@/components/layout/navbar";
-import PageHeader from "@/components/layout/page-header";
 import AboutAgency from "@/components/sections/about-agency";
 import Process from "@/components/sections/process";
 import CTA from "@/components/sections/cta";
@@ -40,14 +39,7 @@ export default function About() {
   return (
     <div className="min-h-screen bg-white text-[#0A2540]">
       <Navbar variant="dark" />
-      <main>
-        <PageHeader
-          eyebrow="About Soft Deal"
-          title="Building Business Software"
-          highlight="Since 2024"
-          description="With 10+ clients served, Soft Deal builds custom web applications, websites, and React Native mobile apps across PHP, JavaScript, and Python."
-        />
-
+      <main className="pt-16">
         <AboutAgency />
 
         {/* Mission & Vision */}

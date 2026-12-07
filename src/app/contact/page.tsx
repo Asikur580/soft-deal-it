@@ -1,7 +1,6 @@
 "use client";
 
 import Navbar from "@/components/layout/navbar";
-import PageHeader from "@/components/layout/page-header";
 import Contact from "@/components/sections/contact";
 import Footer from "@/components/layout/footer";
 import { Clock, ShieldCheck, MessageSquare } from "lucide-react";
@@ -28,14 +27,7 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen bg-white text-[#0A2540]">
       <Navbar variant="dark" />
-      <main>
-        <PageHeader
-          eyebrow="Contact Us"
-          title="Start Your Next"
-          highlight="Project"
-          description="Tell us what you're building—whether it's a business website, mobile app, or custom SaaS platform, our team is ready to help."
-        />
-
+      <main className="pt-16">
         {/* Quick Commitments Bar */}
         <section className="border-b border-slate-200 bg-[#F1F5F9]/70 py-10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

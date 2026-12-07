@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/layout/navbar";
-import PageHeader from "@/components/layout/page-header";
 import CTA from "@/components/sections/cta";
 import Footer from "@/components/layout/footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -27,16 +26,22 @@ export default function Portfolio() {
   return (
     <div className="min-h-screen bg-[#F1F5F9] text-[#0A2540]">
       <Navbar variant="dark" />
-      <main>
-        <PageHeader
-          eyebrow="Our Portfolio"
-          title="Live Client"
-          highlight="Systems"
-          description="Explore our sold and active production software—including 2 Sales Management web apps, a Shop Management POS system, and an E-Commerce platform."
-        />
-
+      <main className="pt-16">
         <section className="py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-10">
+              <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-[#14B8A6]">
+                Our Portfolio
+              </span>
+              <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-[#0A2540]">
+                Live Client Systems
+              </h1>
+              <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-[#0A2540]/70">
+                Sold and active production software—including 2 Sales Management
+                web apps, a Shop Management POS system, and an E-Commerce
+                platform.
+              </p>
+            </div>
             {/* Category Filter Pills */}
             <div className="mb-12 flex flex-wrap items-center justify-center gap-3">
               {categories.map((cat) => {

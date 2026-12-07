@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Navbar from "@/components/layout/navbar";
-import PageHeader from "@/components/layout/page-header";
 import Footer from "@/components/layout/footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, MapPin, Clock, Briefcase } from "lucide-react";
@@ -47,16 +46,22 @@ export default function Careers() {
   return (
     <div className="min-h-screen bg-[#F1F5F9] text-[#0A2540]">
       <Navbar variant="dark" />
-      <main>
-        <PageHeader
-          eyebrow="Careers"
-          title="Join the"
-          highlight="Soft Deal Team"
-          description="Work with engineers building real-world PHP, JavaScript, Python, and React Native systems used by growing businesses."
-        />
-
+      <main className="pt-16">
         <section className="py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-[#14B8A6]">
+                Careers
+              </span>
+              <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-[#0A2540]">
+                Join the Soft Deal Team
+              </h1>
+              <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-[#0A2540]/70">
+                Work with engineers building real-world PHP, JavaScript, Python,
+                and React Native systems used by growing businesses.
+              </p>
+            </div>
+
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 mb-14">
               {jobOpenings.map((job, index) => (
                 <motion.div

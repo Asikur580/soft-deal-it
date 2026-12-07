@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/layout/navbar";
-import PageHeader from "@/components/layout/page-header";
 import Footer from "@/components/layout/footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CalendarDays, Clock, ChevronRight } from "lucide-react";
@@ -14,16 +13,22 @@ export default function Blog() {
   return (
     <div className="min-h-screen bg-[#F1F5F9] text-[#0A2540]">
       <Navbar variant="dark" />
-      <main>
-        <PageHeader
-          eyebrow="Agency Blog"
-          title="Latest Insights &"
-          highlight="Guides"
-          description="Practical articles on modern web development, mobile engineering, cloud architecture, and product design from the Soft Deal team."
-        />
-
+      <main className="pt-16">
         <section className="py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-[#14B8A6]">
+                Agency Blog
+              </span>
+              <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-[#0A2540]">
+                Latest Insights &amp; Guides
+              </h1>
+              <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-[#0A2540]/70">
+                Practical articles on modern web development, mobile engineering,
+                cloud architecture, and product design from the Soft Deal team.
+              </p>
+            </div>
+
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
               {blogPosts.map((post, index) => (
                 <motion.div

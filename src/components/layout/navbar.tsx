@@ -29,6 +29,7 @@ export default function Navbar({ variant = 'auto' }: NavbarProps) {
     { path: '/services', label: 'Services' },
     { path: '/portfolio', label: 'Portfolio' },
     { path: '/about', label: 'About' },
+    { path: '/blog', label: 'Blog' },
     { path: '/contact', label: 'Contact' },
   ];
 
@@ -56,7 +57,9 @@ export default function Navbar({ variant = 'auto' }: NavbarProps) {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
             {navigationItems.map((item) => {
-              const active = pathname === item.path;
+              const active =
+                pathname === item.path ||
+                (item.path === '/blog' && pathname.startsWith('/blog'));
               return (
                 <Link key={item.path} href={item.path} className="relative py-1 group">
                   <span
@@ -134,7 +137,9 @@ export default function Navbar({ variant = 'auto' }: NavbarProps) {
           >
             <div className="space-y-1">
               {navigationItems.map((item) => {
-                const active = pathname === item.path;
+                const active =
+                  pathname === item.path ||
+                  (item.path === '/blog' && pathname.startsWith('/blog'));
                 return (
                   <Link
                     key={item.path}

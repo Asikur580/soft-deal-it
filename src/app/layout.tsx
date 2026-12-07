@@ -14,8 +14,10 @@ const geistMono = localFont({
   weight: "100 900",
 });
 
+import { siteConfig } from "@/lib/site-config";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://softdealit.com"),
+  metadataBase: new URL(siteConfig.domain),
   title: {
     default: "Soft Deal — Custom Web Apps, Shop POS, E-Commerce & Mobile Apps",
     template: "%s | Soft Deal",

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SoftDealLogo from "@/components/brand/soft-deal-logo";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
+import { Mail, Phone, MapPin, Facebook, Linkedin, Github } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -12,13 +13,42 @@ export default function Footer() {
               <SoftDealLogo
                 theme="dark"
                 size="lg"
-                subtitle="Software & Digital Agency"
+                subtitle={siteConfig.tagline}
               />
             </Link>
             <p className="max-w-sm text-sm text-[#F1F5F9]/70 leading-relaxed">
               Full-cycle software, web, React Native, and SaaS engineering studio
               helping startups and enterprises launch scalable digital products.
             </p>
+            <div className="flex items-center gap-3 pt-1">
+              <a
+                href={siteConfig.socials.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Soft Deal Facebook"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#0A2540] text-[#F1F5F9]/80 hover:border-[#14B8A6] hover:text-[#14B8A6] transition-colors"
+              >
+                <Facebook className="h-4 w-4" />
+              </a>
+              <a
+                href={siteConfig.socials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Soft Deal LinkedIn"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#0A2540] text-[#F1F5F9]/80 hover:border-[#14B8A6] hover:text-[#14B8A6] transition-colors"
+              >
+                <Linkedin className="h-4 w-4" />
+              </a>
+              <a
+                href={siteConfig.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Soft Deal GitHub"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#0A2540] text-[#F1F5F9]/80 hover:border-[#14B8A6] hover:text-[#14B8A6] transition-colors"
+              >
+                <Github className="h-4 w-4" />
+              </a>
+            </div>
           </div>
 
           <div className="md:col-span-3 space-y-3">
@@ -97,31 +127,31 @@ export default function Footer() {
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 text-[#14B8A6]" />
                 <a
-                  href="mailto:contact@softdeal.com"
+                  href={`mailto:${siteConfig.email}`}
                   className="hover:text-[#14B8A6] transition-colors"
                 >
-                  contact@softdeal.com
+                  {siteConfig.email}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 text-[#14B8A6]" />
                 <a
-                  href="tel:01824580580"
+                  href={`tel:${siteConfig.phone}`}
                   className="hover:text-[#14B8A6] transition-colors"
                 >
-                  01824580580
+                  {siteConfig.phone}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <MapPin className="h-4 w-4 text-[#14B8A6]" />
-                <span>Rajshahi, Bangladesh</span>
+                <span>{siteConfig.location}</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#F1F5F9]/60">
-          <p>© {new Date().getFullYear()} Soft Deal. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link href="/contact" className="hover:text-[#14B8A6] transition-colors">
               Book Free Demo
