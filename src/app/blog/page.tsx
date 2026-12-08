@@ -15,7 +15,7 @@ export default function Blog() {
       <Navbar variant="dark" />
       <main className="pt-16">
         <section className="py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-[#14B8A6]">
                 Agency Blog

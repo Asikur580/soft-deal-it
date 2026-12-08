@@ -86,9 +86,13 @@ const jsonLd = {
   image: `${siteConfig.domain}/images/hero-devices.jpg`,
   description:
     "Soft Deal IT is a software and digital agency building custom web applications, Sales Management, Shop Management POS, E-Commerce platforms, and React Native mobile apps.",
-  foundingDate: "2024",
   email: siteConfig.email,
   telephone: siteConfig.internationalPhone,
+  sameAs: [
+    siteConfig.socials.linkedin,
+    siteConfig.socials.github,
+    siteConfig.socials.facebook,
+  ].filter(Boolean),
   address: {
     "@type": "PostalAddress",
     addressLocality: "Rajshahi",

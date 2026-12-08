@@ -22,33 +22,39 @@ export default function Footer() {
               digital products.
             </p>
             <div className="flex items-center gap-3 pt-1">
-              <a
-                href={siteConfig.socials.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Soft Deal Facebook"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#0A2540] text-[#F1F5F9]/80 hover:border-[#14B8A6] hover:text-[#14B8A6] transition-colors"
-              >
-                <Facebook className="h-4 w-4" />
-              </a>
-              <a
-                href={siteConfig.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Soft Deal LinkedIn"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#0A2540] text-[#F1F5F9]/80 hover:border-[#14B8A6] hover:text-[#14B8A6] transition-colors"
-              >
-                <Linkedin className="h-4 w-4" />
-              </a>
-              <a
-                href={siteConfig.socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Soft Deal GitHub"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#0A2540] text-[#F1F5F9]/80 hover:border-[#14B8A6] hover:text-[#14B8A6] transition-colors"
-              >
-                <Github className="h-4 w-4" />
-              </a>
+              {siteConfig.socials.facebook && (
+                <a
+                  href={siteConfig.socials.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Soft Deal IT Facebook"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#0A2540] text-[#F1F5F9]/80 hover:border-[#14B8A6] hover:text-[#14B8A6] transition-colors"
+                >
+                  <Facebook className="h-4 w-4" />
+                </a>
+              )}
+              {siteConfig.socials.linkedin && (
+                <a
+                  href={siteConfig.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Soft Deal IT LinkedIn"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#0A2540] text-[#F1F5F9]/80 hover:border-[#14B8A6] hover:text-[#14B8A6] transition-colors"
+                >
+                  <Linkedin className="h-4 w-4" />
+                </a>
+              )}
+              {siteConfig.socials.github && (
+                <a
+                  href={siteConfig.socials.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Soft Deal IT GitHub"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#0A2540] text-[#F1F5F9]/80 hover:border-[#14B8A6] hover:text-[#14B8A6] transition-colors"
+                >
+                  <Github className="h-4 w-4" />
+                </a>
+              )}
             </div>
           </div>
 

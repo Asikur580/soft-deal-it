@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Mail, Phone, MapPin, CheckCircle2, ArrowRight, MessageCircle } from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { siteConfig } from "@/lib/site-config";
 
 const projectTypes = [
   "Sales Management Demo",
@@ -101,9 +102,9 @@ export default function Contact({ theme = "light" }: ContactProps) {
             </p>
             <div className="space-y-4">
               {[
-                { icon: Mail, text: "contact@softdeal.com" },
-                { icon: Phone, text: "01824580580" },
-                { icon: MapPin, text: "Rajshahi, Bangladesh" },
+                { icon: Mail, text: siteConfig.email },
+                { icon: Phone, text: siteConfig.phone },
+                { icon: MapPin, text: siteConfig.location },
               ].map((item) => {
                 const Icon = item.icon;
                 return (
