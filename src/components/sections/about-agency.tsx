@@ -70,12 +70,12 @@ export default function AboutAgency() {
                   </div>
                   <div className="grid grid-cols-2 gap-3 border-t border-white/10 pt-3">
                     <div>
-                      <div className="text-xl font-bold text-[#14B8A6]">10+</div>
-                      <div className="text-[11px] text-[#F1F5F9]/70">Clients</div>
+                      <div className="text-xl font-bold text-[#14B8A6]">4+</div>
+                      <div className="text-[11px] text-[#F1F5F9]/70">Live Systems</div>
                     </div>
                     <div>
-                      <div className="text-xl font-bold text-[#F97316]">2024</div>
-                      <div className="text-[11px] text-[#F1F5F9]/70">Founded</div>
+                      <div className="text-xl font-bold text-[#F97316]">24/7</div>
+                      <div className="text-[11px] text-[#F1F5F9]/70">Support</div>
                     </div>
                   </div>
                 </div>
@@ -98,15 +98,15 @@ export default function AboutAgency() {
               Soft Deal IT
             </h2>
             <p className="mt-1 text-sm font-medium text-[#0A2540]/65">
-              Custom Web Applications, Websites &amp; React Native Apps (Since 2024)
+              Custom Web Applications, Websites &amp; React Native Mobile Apps
             </p>
 
             <p className="mt-4 text-sm sm:text-base text-[#0A2540]/80 leading-relaxed">
-              At <strong className="text-[#0A2540]">Soft Deal IT</strong>, with
-              10+ satisfied clients, we build practical, battle-tested software
-              using PHP, JavaScript, Python, and React Native. Our delivered
-              Sales Management, Shop Management, and E-Commerce systems are
-              actively used by businesses every day.
+              At <strong className="text-[#0A2540]">Soft Deal IT</strong>, we
+              build practical, battle-tested software using PHP, JavaScript,
+              Python, and React Native. Our delivered Sales Management, Shop
+              Management, and E-Commerce systems are actively used by businesses
+              every day.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">

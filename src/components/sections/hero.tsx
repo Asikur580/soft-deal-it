@@ -8,7 +8,7 @@ import { SoftDealMark } from "@/components/brand/soft-deal-logo";
 
 const heroStats = [
   { value: "4+", label: "Live Systems in Use" },
-  { value: "10+", label: "Happy Clients" },
+  { value: "100%", label: "Client Satisfaction" },
   { value: "24/7", label: "Dedicated Support" },
 ];
 
@@ -37,7 +37,7 @@ export default function Hero() {
                 <SoftDealMark theme="light" className="h-4 w-4" />
               </span>
               <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#14B8A6]">
-                Soft Deal • Est. 2024
+                Soft Deal IT Studio
               </span>
             </div>
 
