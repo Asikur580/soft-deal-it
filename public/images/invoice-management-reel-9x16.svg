@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" role="img" aria-labelledby="title desc">
+  <title id="title">Soft Deal IT Invoice Management Reel</title>
+  <desc id="desc">A 9:16 vertical reel graphic in Soft Deal IT navy, teal, and orange brand colors.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071a30"/><stop offset="1" stop-color="#0A2540"/></linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#14B8A6"/><stop offset="1" stop-color="#0D9488"/></linearGradient>
+    <filter id="shadow" x="-25%" y="-20%" width="150%" height="150%"><feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#00101f" flood-opacity=".4"/></filter>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#bg)"/>
+  <path d="M0 0h1080v22H0z" fill="#14B8A6"/>
+  <circle cx="1020" cy="390" r="330" fill="#14B8A6" opacity=".09"/>
+  <circle cx="940" cy="210" r="180" fill="#F97316" opacity=".12"/>
+  <circle cx="100" cy="1460" r="280" fill="#14B8A6" opacity=".07"/>
+  <!-- Soft Deal IT mark in supplied brand colors -->
+  <g transform="translate(80 66) scale(.68)">
+    <path d="M10 66H34V90H10V66Z" fill="#0A2540" stroke="#d8f4ef" stroke-width="2"/>
+    <path d="M38 62L60 43V90H38V62Z" fill="#0A2540" stroke="#d8f4ef" stroke-width="2"/>
+    <path d="M10 61L35 39H60L34 61H10Z" fill="#14B8A6"/><path d="M64 41L88 61V71L64 90V41Z" fill="#14B8A6"/><path d="M64 41L88 61V71L64 51V41Z" fill="#0D9488"/>
+    <path d="M32 34L56 10L72 23L63 34H32Z" fill="#F97316"/><path d="M56 10H88L72 23L56 10Z" fill="#FB923C"/><path d="M72 23L88 10V36L72 23Z" fill="#F97316"/><path d="M63 34L72 23L88 36V57L63 34Z" fill="#EA580C"/>
+  </g>
+  <text x="170" y="126" font-family="Poppins,Arial,sans-serif" font-size="43" font-weight="700"><tspan fill="#fff">Soft </tspan><tspan fill="#14B8A6">Deal</tspan><tspan fill="#fff"> IT</tspan></text>
+  <text x="540" y="265" fill="#FB923C" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="4">SALES MANAGEMENT SOFTWARE</text>
+  <g font-family="Noto Sans Bengali, SolaimanLipi, Arial, sans-serif" font-weight="800" text-anchor="middle">
+    <text x="540" y="390" fill="#fff" font-size="64">এখনো কি হাতে</text>
+    <text x="540" y="480" fill="#fff" font-size="64">ইনভয়েস বানাচ্ছেন?</text>
+    <text x="540" y="550" fill="#a9c6df" font-size="30" font-weight="500">সময় বাঁচান, হিসাব রাখুন নির্ভুলভাবে</text>
+  </g>
+  <!-- Invoice card -->
+  <g filter="url(#shadow)" transform="translate(150 625)">
+    <rect width="780" height="526" rx="32" fill="#fff"/>
+    <rect width="780" height="92" rx="32" fill="#f0f7f8"/><path d="M0 58h780v34H0z" fill="#f0f7f8"/>
+    <circle cx="46" cy="48" r="8" fill="#F97316"/><circle cx="74" cy="48" r="8" fill="#FDBA74"/><circle cx="102" cy="48" r="8" fill="#14B8A6"/>
+    <text x="46" y="152" fill="#0A2540" font-family="Arial,sans-serif" font-size="27" font-weight="700">INVOICE #SD-1048</text>
+    <rect x="610" y="120" width="120" height="39" rx="20" fill="#d9f5ed"/><text x="670" y="146" fill="#0D9488" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700">PAID</text>
+    <text x="46" y="213" fill="#8092a3" font-family="Arial,sans-serif" font-size="16">BILL TO</text><text x="46" y="247" fill="#0A2540" font-family="Arial,sans-serif" font-size="21" font-weight="600">Your Customer</text>
+    <path d="M46 280h688" stroke="#e3ebef" stroke-width="2"/>
+    <text x="46" y="325" fill="#8092a3" font-family="Arial,sans-serif" font-size="16">DESCRIPTION</text><text x="550" y="325" fill="#8092a3" font-family="Arial,sans-serif" font-size="16">AMOUNT</text>
+    <text x="46" y="369" fill="#243f58" font-family="Arial,sans-serif" font-size="20">Software service</text><text x="550" y="369" fill="#243f58" font-family="Arial,sans-serif" font-size="20">৳ 12,000</text>
+    <path d="M46 398h688" stroke="#e3ebef" stroke-width="2"/>
+    <text x="46" y="443" fill="#60758a" font-family="Arial,sans-serif" font-size="18">VAT (5%)</text><text x="734" y="443" fill="#0A2540" text-anchor="end" font-family="Arial,sans-serif" font-size="19">৳ 600</text>
+    <rect x="46" y="464" width="688" height="45" rx="12" fill="#e8f8f5"/><text x="68" y="494" fill="#0D9488" font-family="Arial,sans-serif" font-size="17" font-weight="700">TOTAL</text><text x="712" y="495" fill="#0A2540" text-anchor="end" font-family="Arial,sans-serif" font-size="23" font-weight="700">৳ 12,600</text>
+    <circle cx="716" cy="75" r="32" fill="#F97316"/><path d="M706 57v36l28-18z" fill="#fff" transform="translate(-5 0)"/>
+  </g>
+  <g font-family="Noto Sans Bengali, SolaimanLipi, Arial, sans-serif" text-anchor="middle">
+    <text x="540" y="1230" fill="#fff" font-size="37" font-weight="800">ইনভয়েস ও বিলিং—এখন সহজ</text>
+    <g font-size="27" fill="#e6f2fc" text-anchor="start">
+      <circle cx="213" cy="1310" r="18" fill="#14B8A6"/><path d="m204 1310 6 6 12-14" fill="none" stroke="#062b45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="251" y="1319">স্বয়ংক্রিয় ইনভয়েস তৈরি</text>
+      <circle cx="213" cy="1380" r="18" fill="#14B8A6"/><path d="m204 1380 6 6 12-14" fill="none" stroke="#062b45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="251" y="1389">VAT/GST স্বয়ংক্রিয় হিসাব</text>
+      <circle cx="213" cy="1450" r="18" fill="#14B8A6"/><path d="m204 1450 6 6 12-14" fill="none" stroke="#062b45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="251" y="1459">ইনভয়েস হিস্ট্রি ও PDF</text>
+    </g>
+  </g>
+  <text x="540" y="1548" fill="#9bdedb" text-anchor="middle" font-family="Noto Sans Bengali, SolaimanLipi, Arial,sans-serif" font-size="28">কম সময়  •  কম ভুল  •  স্মার্ট ব্যবসা</text>
+  <rect x="256" y="1605" width="568" height="78" rx="39" fill="url(#teal)"/>
+  <text x="540" y="1656" fill="#06263d" text-anchor="middle" font-family="Noto Sans Bengali, SolaimanLipi, Arial,sans-serif" font-size="30" font-weight="800">আজই যোগাযোগ করুন</text>
+  <text x="540" y="1752" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" font-weight="700">softdealit.com</text>
+  <text x="540" y="1800" fill="#b9ccdc" text-anchor="middle" font-family="Arial,sans-serif" font-size="25">+880 1824-580580</text>
+  <text x="540" y="1860" fill="#8fa9bf" text-anchor="middle" font-family="Arial,sans-serif" font-size="18">Affordable &amp; Scalable Web Solutions for Growing Businesses</text>
+</svg>

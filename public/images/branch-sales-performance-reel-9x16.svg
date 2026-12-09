@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" role="img" aria-labelledby="title desc">
+  <title id="title">Soft Deal IT Branch Sales Performance Reel</title>
+  <desc id="desc">Vertical 9:16 promotional thumbnail for centralized, multi-branch sales reporting in Soft Deal IT brand colors.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071a30"/><stop offset="1" stop-color="#0A2540"/></linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#14B8A6"/><stop offset="1" stop-color="#0D9488"/></linearGradient>
+    <filter id="shadow" x="-25%" y="-20%" width="150%" height="150%"><feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#00101f" flood-opacity=".4"/></filter>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#bg)"/><path d="M0 0h1080v22H0z" fill="#14B8A6"/>
+  <circle cx="1020" cy="390" r="330" fill="#14B8A6" opacity=".09"/><circle cx="940" cy="210" r="180" fill="#F97316" opacity=".12"/><circle cx="100" cy="1460" r="280" fill="#14B8A6" opacity=".07"/>
+  <g transform="translate(80 66) scale(.68)">
+    <path d="M10 66H34V90H10V66Z" fill="#0A2540" stroke="#d8f4ef" stroke-width="2"/><path d="M38 62L60 43V90H38V62Z" fill="#0A2540" stroke="#d8f4ef" stroke-width="2"/><path d="M10 61L35 39H60L34 61H10Z" fill="#14B8A6"/><path d="M64 41L88 61V71L64 90V41Z" fill="#14B8A6"/><path d="M64 41L88 61V71L64 51V41Z" fill="#0D9488"/><path d="M32 34L56 10L72 23L63 34H32Z" fill="#F97316"/><path d="M56 10H88L72 23L56 10Z" fill="#FB923C"/><path d="M72 23L88 10V36L72 23Z" fill="#F97316"/><path d="M63 34L72 23L88 36V57L63 34Z" fill="#EA580C"/>
+  </g>
+  <text x="170" y="126" font-family="Poppins,Arial,sans-serif" font-size="43" font-weight="700"><tspan fill="#fff">Soft </tspan><tspan fill="#14B8A6">Deal</tspan><tspan fill="#fff"> IT</tspan></text>
+  <text x="540" y="265" fill="#FB923C" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="4">SALES MANAGEMENT SOFTWARE</text>
+  <g font-family="Noto Sans Bengali, SolaimanLipi, Arial, sans-serif" font-weight="800" text-anchor="middle">
+    <text x="540" y="390" fill="#fff" font-size="62">সব ব্রাঞ্চের</text>
+    <text x="540" y="480" fill="#fff" font-size="67">Sales এক জায়গায়</text>
+    <text x="540" y="550" fill="#a9c6df" font-size="30" font-weight="500">তুলনা করুন, সিদ্ধান্ত নিন সহজে</text>
+  </g>
+  <!-- Central branch sales dashboard -->
+  <g filter="url(#shadow)" transform="translate(120 625)">
+    <rect width="840" height="565" rx="32" fill="#fff"/>
+    <rect width="840" height="91" rx="32" fill="#f0f7f8"/><path d="M0 58h840v34H0z" fill="#f0f7f8"/>
+    <circle cx="46" cy="48" r="8" fill="#F97316"/><circle cx="74" cy="48" r="8" fill="#FDBA74"/><circle cx="102" cy="48" r="8" fill="#14B8A6"/>
+    <text x="48" y="151" fill="#0A2540" font-family="Arial,sans-serif" font-size="25" font-weight="700">CENTRAL SALES DASHBOARD</text>
+    <rect x="620" y="117" width="172" height="44" rx="22" fill="#e2f7f3"/><circle cx="646" cy="139" r="7" fill="#14B8A6"/><text x="712" y="146" fill="#0D9488" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700">ALL BRANCHES</text>
+    <rect x="48" y="182" width="215" height="95" rx="16" fill="#eaf8f6"/><text x="68" y="217" fill="#658293" font-family="Arial,sans-serif" font-size="14">TOTAL SALES · TODAY</text><text x="68" y="258" fill="#0A2540" font-family="Arial,sans-serif" font-size="30" font-weight="700">৳ 4,82,500</text>
+    <rect x="281" y="182" width="215" height="95" rx="16" fill="#fff3e7"/><text x="301" y="217" fill="#94765d" font-family="Arial,sans-serif" font-size="14">ACTIVE BRANCHES</text><text x="301" y="258" fill="#0A2540" font-family="Arial,sans-serif" font-size="30" font-weight="700">04</text>
+    <rect x="514" y="182" width="278" height="95" rx="16" fill="#eef2fa"/><text x="534" y="217" fill="#708099" font-family="Arial,sans-serif" font-size="14">SALES GROWTH</text><text x="534" y="258" fill="#0D9488" font-family="Arial,sans-serif" font-size="30" font-weight="700">+18.6%</text>
+    <text x="56" y="320" fill="#8193a3" font-family="Arial,sans-serif" font-size="14" font-weight="700">BRANCH PERFORMANCE</text><text x="735" y="320" fill="#8193a3" text-anchor="end" font-family="Arial,sans-serif" font-size="14">THIS WEEK</text>
+    <path d="M58 465H780M58 422H780M58 379H780" stroke="#edf1f4" stroke-width="2"/>
+    <path d="M91 448l120-55 120 23 120-77 120 35 120-91" fill="none" stroke="#14B8A6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M91 448l120-55 120 23 120-77 120 35 120-91v182H91z" fill="#14B8A6" opacity=".10"/>
+    <g fill="#0D9488" stroke="#fff" stroke-width="4"><circle cx="91" cy="448" r="8"/><circle cx="211" cy="393" r="8"/><circle cx="331" cy="416" r="8"/><circle cx="451" cy="339" r="8"/><circle cx="571" cy="374" r="8"/><circle cx="691" cy="283" r="8"/></g>
+    <g font-family="Arial,sans-serif" font-size="12" fill="#74869a" text-anchor="middle"><text x="91" y="489">MON</text><text x="211" y="489">TUE</text><text x="331" y="489">WED</text><text x="451" y="489">THU</text><text x="571" y="489">FRI</text><text x="691" y="489">SAT</text></g>
+    <rect x="48" y="511" width="744" height="35" rx="10" fill="#f0f7f8"/><text x="65" y="535" fill="#0D9488" font-family="Arial,sans-serif" font-size="14" font-weight="700">BRANCH-WISE  ·  DAILY  ·  WEEKLY  ·  MONTHLY REPORTS</text>
+  </g>
+  <g font-family="Noto Sans Bengali, SolaimanLipi, Arial, sans-serif" text-anchor="middle">
+    <text x="540" y="1270" fill="#fff" font-size="37" font-weight="800">সব ব্রাঞ্চের বিক্রি দেখুন এক ড্যাশবোর্ডে</text>
+    <g font-size="25" fill="#e6f2fc" text-anchor="start">
+      <circle cx="213" cy="1344" r="17" fill="#14B8A6"/><path d="m205 1344 5 5 11-13" fill="none" stroke="#062b45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="251" y="1353">Centralized Sales Dashboard</text>
+      <circle cx="213" cy="1410" r="17" fill="#14B8A6"/><path d="m205 1410 5 5 11-13" fill="none" stroke="#062b45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="251" y="1419">Branch-wise Reports ও Daily Analytics</text>
+      <circle cx="213" cy="1476" r="17" fill="#14B8A6"/><path d="m205 1476 5 5 11-13" fill="none" stroke="#062b45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="251" y="1485">Weekly ও Monthly Sales Comparison</text>
+    </g>
+  </g>
+  <text x="540" y="1567" fill="#9bdedb" text-anchor="middle" font-family="Noto Sans Bengali, SolaimanLipi, Arial,sans-serif" font-size="27">ব্যবসার প্রতিটি সিদ্ধান্ত হোক আরও সহজ</text>
+  <rect x="256" y="1622" width="568" height="78" rx="39" fill="url(#teal)"/><text x="540" y="1673" fill="#06263d" text-anchor="middle" font-family="Noto Sans Bengali, SolaimanLipi, Arial,sans-serif" font-size="30" font-weight="800">আজই যোগাযোগ করুন</text>
+  <text x="540" y="1756" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" font-weight="700">softdealit.com</text><text x="540" y="1804" fill="#b9ccdc" text-anchor="middle" font-family="Arial,sans-serif" font-size="25">+880 1824-580580</text>
+  <text x="540" y="1864" fill="#8fa9bf" text-anchor="middle" font-family="Arial,sans-serif" font-size="18">Affordable &amp; Scalable Web Solutions for Growing Businesses</text>
+</svg>
