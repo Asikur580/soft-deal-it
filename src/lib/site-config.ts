@@ -9,7 +9,7 @@ export const siteConfig = {
   whatsappNumber: "8801824580580",
   location: "Rajshahi, Bangladesh",
   socials: {
-    facebook: "",
+    facebook: "https://www.facebook.com/people/Soft-Deal-It/61597083103663/",
     linkedin: "https://www.linkedin.com/company/soft-deal-it",
     github: "https://github.com/softdealit",
   },
