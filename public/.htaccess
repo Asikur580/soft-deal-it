@@ -3,6 +3,19 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # Drop stray country-code query strings and canonicalize in one redirect.
+  RewriteCond %{QUERY_STRING} ^[A-Z]{2}$
+  RewriteRule ^ https://softdealit.com%{REQUEST_URI} [R=301,L,QSD,NE]
+
+  # Keep one indexable host and protocol for every URL.
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\.softdealit\.com$ [NC]
+  RewriteRule ^ https://softdealit.com%{REQUEST_URI} [R=301,L,NE]
+
+  # This static site has no CGI endpoints; return 404 for hosting control paths.
+  RewriteRule ^cgi-bin(/|$) - [R=404,L]
+
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME}.html -f
