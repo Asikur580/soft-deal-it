@@ -4,13 +4,22 @@ import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Star } from "lucide-react";
 
-const testimonials = [
+type Testimonial = {
+  initials: string;
+  quote: string;
+  author: string;
+  position: string;
+  showStars?: boolean;
+};
+
+const testimonials: Testimonial[] = [
   {
-    initials: "SM",
+    initials: "RA",
     quote:
-      "Our Sales Management web application from Soft Deal simplified daily invoicing and customer due tracking. Our team uses it every single day.",
-    author: "Sales Operations Client",
-    position: "Wholesale & Distribution",
+      "Soft Deal IT turned many of our manual tasks into software, saving us time and giving us a clearer view of our business.",
+    author: "Radiant Agrovet",
+    position: "Sales Management System Client",
+    showStars: false,
   },
   {
     initials: "SP",
@@ -113,14 +122,16 @@ export default function Testimonials({ theme = "light" }: TestimonialsProps) {
                         {testimonial.position}
                       </p>
                     </div>
-                    <div
-                      className="flex items-center gap-0.5 text-[#F97316]"
-                      aria-label="5 out of 5 stars"
-                    >
-                      {[0, 1, 2, 3, 4].map((star) => (
-                        <Star key={star} className="h-3.5 w-3.5 fill-current" />
-                      ))}
-                    </div>
+                    {testimonial.showStars !== false && (
+                      <div
+                        className="flex items-center gap-0.5 text-[#F97316]"
+                        aria-label="5 out of 5 stars"
+                      >
+                        {[0, 1, 2, 3, 4].map((star) => (
+                          <Star key={star} className="h-3.5 w-3.5 fill-current" />
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </CardContent>
               </Card>

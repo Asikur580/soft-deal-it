@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/lib/blog-data";
+import { agencyProjects } from "@/lib/projects-data";
 import { siteConfig } from "@/lib/site-config";
 
 export const dynamic = "force-static";
@@ -32,5 +33,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...blogRoutes];
+  const projectRoutes = agencyProjects
+    .filter((project) => project.caseStudyHref)
+    .map((project) => ({
+      url: `${baseUrl}${project.caseStudyHref}/`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    }));
+
+  return [...staticRoutes, ...blogRoutes, ...projectRoutes];
 }

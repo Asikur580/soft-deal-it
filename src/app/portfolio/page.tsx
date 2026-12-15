@@ -74,13 +74,38 @@ export default function Portfolio() {
                 >
                   <Card className="group h-full overflow-hidden rounded-2xl border-slate-200 bg-white shadow-sm hover:shadow-xl hover:border-[#14B8A6]/50 transition-all flex flex-col">
                     <div className="relative h-52 w-full overflow-hidden bg-[#0A2540]">
-                      <Image
-                        src={project.image}
-                        alt={project.title}
-                        width={project.width}
-                        height={project.height}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
+                      {project.gallery && project.gallery.length > 1 ? (
+                        <div className="grid h-full grid-cols-[1.6fr_1fr] grid-rows-2 gap-1">
+                          {project.gallery.slice(0, 3).map((image, imageIndex) => (
+                            <div
+                              key={image.src}
+                              className={`relative overflow-hidden ${
+                                imageIndex === 0
+                                  ? "row-span-2"
+                                  : project.gallery?.length === 2
+                                    ? "row-span-2"
+                                    : ""
+                              }`}
+                            >
+                              <Image
+                                src={image.src}
+                                alt={image.alt}
+                                fill
+                                sizes="(max-width: 768px) 100vw, 33vw"
+                                className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                              />
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <Image
+                          src={project.image}
+                          alt={project.title}
+                          width={project.width}
+                          height={project.height}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      )}
                       <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#0A2540]/90 px-3 py-1 text-[11px] font-semibold text-[#14B8A6] backdrop-blur-sm border border-[#14B8A6]/35">
                         <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" />
                         {project.status}
@@ -93,7 +118,7 @@ export default function Portfolio() {
                           {project.title}
                         </CardTitle>
                         <Link
-                          href={project.solutionHref ?? "/contact"}
+                          href={project.caseStudyHref ?? project.solutionHref ?? "/contact"}
                           aria-label={`View details for ${project.title}`}
                           className="rounded-full p-1.5 text-[#0A2540]/50 hover:bg-[#14B8A6]/15 hover:text-[#14B8A6] transition-colors"
                         >
@@ -132,10 +157,10 @@ export default function Portfolio() {
                           ))}
                         </div>
                         <Link
-                          href={project.solutionHref ?? "/contact"}
+                          href={project.caseStudyHref ?? project.solutionHref ?? "/contact"}
                           className="text-xs font-semibold text-[#14B8A6] hover:underline"
                         >
-                          View Solution →
+                          {project.caseStudyHref ? "View Case Study" : "View Solution"} →
                         </Link>
                       </div>
                     </CardContent>
