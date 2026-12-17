@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T09:53:25.862089+00:00",
+  "title": "Design System: Soft Deal IT",
+  "extensions": {
+    "colorMeta": {
+      "workshop-navy": {
+        "role": "primary",
+        "displayName": "Workshop Navy",
+        "canonical": "#0A2540",
+        "tonalRamp": [
+          "#051322",
+          "#081E36",
+          "#0A2540",
+          "#133B63",
+          "#2A5580",
+          "#5B7FA3",
+          "#A3B8CE",
+          "#E3EAF2"
+        ]
+      },
+      "workshop-navy-deep": {
+        "role": "primary",
+        "displayName": "Workshop Navy Deep",
+        "canonical": "#061729",
+        "tonalRamp": [
+          "#030C16",
+          "#061729",
+          "#0B2440",
+          "#163657",
+          "#2F5076",
+          "#61809F",
+          "#A6B8CB",
+          "#E4EAF0"
+        ]
+      },
+      "signal-teal": {
+        "role": "secondary",
+        "displayName": "Signal Teal",
+        "canonical": "#14B8A6",
+        "tonalRamp": [
+          "#0B3B36",
+          "#0F5C54",
+          "#0D9488",
+          "#14B8A6",
+          "#2DD4BF",
+          "#5EEAD4",
+          "#99F6E4",
+          "#E6FBF7"
+        ]
+      },
+      "ember-orange": {
+        "role": "tertiary",
+        "displayName": "Ember Orange",
+        "canonical": "#F97316",
+        "tonalRamp": [
+          "#431407",
+          "#7C2D12",
+          "#C2410C",
+          "#EA580C",
+          "#F97316",
+          "#FB923C",
+          "#FDBA74",
+          "#FFF0E3"
+        ]
+      },
+      "ember-orange-deep": {
+        "role": "tertiary",
+        "displayName": "Ember Orange Deep",
+        "canonical": "#EA580C",
+        "tonalRamp": [
+          "#431407",
+          "#7C2D12",
+          "#9A3412",
+          "#C2410C",
+          "#EA580C",
+          "#FB923C",
+          "#FDBA74",
+          "#FFF0E3"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#F1F5F9",
+        "tonalRamp": [
+          "#1E293B",
+          "#334155",
+          "#475569",
+          "#64748B",
+          "#94A3B8",
+          "#CBD5E1",
+          "#E2E8F0",
+          "#F1F5F9"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#737373",
+          "#A3A3A3",
+          "#D4D4D4",
+          "#E5E5E5",
+          "#F5F5F5",
+          "#FFFFFF"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#E2E8F0",
+        "tonalRamp": [
+          "#1E293B",
+          "#334155",
+          "#475569",
+          "#64748B",
+          "#94A3B8",
+          "#CBD5E1",
+          "#E2E8F0",
+          "#F8FAFC"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only; 3rem to 3.35rem on xl."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings under an eyebrow; 1.875rem mobile, 2.25rem from sm."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card, job, and panel titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Lead paragraphs, max-w-2xl measure."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Card descriptions, lists, supporting copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Teal uppercase eyebrows."
+      }
+    },
+    "shadows": [
+      {
+        "name": "resting-card",
+        "value": "0 1px 2px rgba(0,0,0,0.05)",
+        "purpose": "Default card and panel on Mist."
+      },
+      {
+        "name": "lifted-card",
+        "value": "0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)",
+        "purpose": "Card hover, paired with teal border."
+      },
+      {
+        "name": "ember-glow",
+        "value": "0 0 20px rgba(249,115,22,0.45)",
+        "purpose": "Navbar and pricing primary CTA."
+      },
+      {
+        "name": "hero-cta",
+        "value": "0 6px 20px rgba(249,115,22,0.3)",
+        "purpose": "Hero primary CTA; hover 0 8px 24px rgba(249,115,22,0.4)."
+      },
+      {
+        "name": "hero-visual",
+        "value": "0 24px 60px rgba(0,0,0,0.5)",
+        "purpose": "Hero device image; no halo."
+      },
+      {
+        "name": "featured-panel",
+        "value": "0 20px 50px rgba(10,37,64,0.28)",
+        "purpose": "Highlighted pricing card."
+      }
+    ],
+    "motion": [
+      {
+        "name": "reveal",
+        "value": "opacity 0 to 1, y 18px to 0, 0.45s, stagger 0.08s",
+        "purpose": "framer-motion entrance for cards and blocks."
+      },
+      {
+        "name": "reveal-slow",
+        "value": "0.5s",
+        "purpose": "Section-level entrance."
+      },
+      {
+        "name": "hover-standard",
+        "value": "all 300ms ease",
+        "purpose": "Navbar, underline, and button transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ember Orange pill for the one main action per view.",
+      "html": "<button class=\"ds-btn-primary\">Get a Quote <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:9999px;font-family:Poppins, Arial, Helvetica, sans-serif;font-size:14px;font-weight:600;line-height:20px;cursor:pointer;transition:background-color .2s,box-shadow .2s,transform .2s;background:#F97316;color:#FFFFFF;padding:10px 24px;} .ds-btn-primary:hover{background:#EA580C;} .ds-btn-primary:focus-visible{outline:2px solid #14B8A6;outline-offset:2px;} .ds-btn-primary:active{transform:translateY(1px);}"
+    },
+    {
+      "name": "CTA Button with Glow",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Navbar or hero CTA; the only place glow is allowed.",
+      "html": "<button class=\"ds-btn-glow\">Free Demo <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-glow{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:9999px;font-family:Poppins, Arial, Helvetica, sans-serif;font-size:14px;font-weight:600;line-height:20px;cursor:pointer;transition:background-color .2s,box-shadow .2s,transform .2s;background:#F97316;color:#FFFFFF;padding:14px 28px;box-shadow:0 6px 26px rgba(249,115,22,0.5);} .ds-btn-glow:hover{background:#EA580C;box-shadow:0 8px 32px rgba(249,115,22,0.75);transform:translateY(-2px);} .ds-btn-glow:focus-visible{outline:2px solid #14B8A6;outline-offset:2px;} .ds-btn-glow:active{transform:translateY(0);}"
+    },
+    {
+      "name": "Teal Button",
+      "kind": "button",
+      "refersTo": "button-teal",
+      "description": "Secondary action on dark navy panels.",
+      "html": "<button class=\"ds-btn-teal\">Send Your CV <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-teal{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:9999px;font-family:Poppins, Arial, Helvetica, sans-serif;font-size:14px;font-weight:600;line-height:20px;cursor:pointer;transition:background-color .2s,box-shadow .2s,transform .2s;background:#14B8A6;color:#0A2540;padding:10px 24px;} .ds-btn-teal:hover{background:rgba(20,184,166,0.9);} .ds-btn-teal:focus-visible{outline:2px solid #F1F5F9;outline-offset:2px;} .ds-btn-teal:active{transform:translateY(1px);}"
+    },
+    {
+      "name": "Navy Button",
+      "kind": "button",
+      "refersTo": "button-navy",
+      "description": "Neutral action on light grounds; turns teal on hover.",
+      "html": "<button class=\"ds-btn-navy\">More Projects <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-navy{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:9999px;font-family:Poppins, Arial, Helvetica, sans-serif;font-size:14px;font-weight:600;line-height:20px;cursor:pointer;transition:background-color .2s,box-shadow .2s,transform .2s;background:#0A2540;color:#FFFFFF;padding:12px 24px;} .ds-btn-navy:hover{background:#14B8A6;} .ds-btn-navy:focus-visible{outline:2px solid #14B8A6;outline-offset:2px;} .ds-btn-navy:active{transform:translateY(1px);}"
+    },
+    {
+      "name": "Eyebrow + Heading",
+      "kind": "custom",
+      "refersTo": "eyebrow",
+      "description": "Teal uppercase label above a bold navy section heading.",
+      "html": "<div class=\"ds-head\"><span class=\"ds-eyebrow\">Careers</span><h2 class=\"ds-h2\">Join the Soft Deal Team</h2><p class=\"ds-lead\">Work with a small team building real business software.</p></div>",
+      "css": ".ds-head{text-align:center;font-family:Poppins, Arial, Helvetica, sans-serif;} .ds-eyebrow{display:inline-block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.2em;color:#14B8A6;} .ds-h2{margin:8px 0 0;font-size:36px;line-height:1.2;font-weight:700;color:#0A2540;} .ds-lead{margin:12px auto 0;max-width:42rem;font-size:16px;line-height:1.625;color:rgba(10,37,64,0.7);}"
+    },
+    {
+      "name": "Job Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White card with hairline border; teal border and lift on hover.",
+      "html": "<article class=\"ds-card\" tabindex=\"0\"><h3 class=\"ds-card-title\">Freelance Software Sales Executive</h3><div class=\"ds-card-meta\"><span>100% Remote</span><span>Commission</span></div><p class=\"ds-card-body\">Find clients for custom software, ERP, POS, and e-commerce services.</p></article>",
+      "css": ".ds-card{font-family:Poppins, Arial, Helvetica, sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:24px;box-shadow:0 1px 2px rgba(0,0,0,0.05);transition:border-color .2s,box-shadow .2s;max-width:420px;} .ds-card:hover{border-color:rgba(20,184,166,0.5);box-shadow:0 10px 15px -3px rgba(0,0,0,0.1),0 4px 6px -4px rgba(0,0,0,0.1);} .ds-card:focus-visible{outline:2px solid #14B8A6;outline-offset:2px;} .ds-card-title{margin:0 0 16px;font-size:20px;font-weight:700;color:#0A2540;} .ds-card-meta{display:flex;gap:16px;font-size:12px;font-weight:500;color:rgba(10,37,64,0.75);margin-bottom:16px;} .ds-card-meta span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:9999px;background:#14B8A6;margin-right:6px;} .ds-card-body{margin:0;font-size:14px;line-height:1.625;color:rgba(10,37,64,0.75);}"
+    },
+    {
+      "name": "Dark Panel",
+      "kind": "custom",
+      "refersTo": "panel-dark",
+      "description": "Signature closing panel: navy fill, teal hairline, centered CTA.",
+      "html": "<section class=\"ds-panel\"><h2 class=\"ds-panel-h\">Don't See the Right Role?</h2><p class=\"ds-panel-p\">Send your CV to our team.</p><button class=\"ds-panel-btn\">Send Your CV <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button></section>",
+      "css": ".ds-panel{font-family:Poppins, Arial, Helvetica, sans-serif;background:#0A2540;color:#F1F5F9;border:1px solid rgba(20,184,166,0.3);border-radius:16px;padding:40px;text-align:center;} .ds-panel-h{margin:0 0 12px;font-size:24px;font-weight:700;} .ds-panel-p{margin:0 0 24px;font-size:16px;color:rgba(241,245,249,0.75);} .ds-panel-btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:9999px;font-family:Poppins, Arial, Helvetica, sans-serif;font-size:14px;font-weight:600;line-height:20px;cursor:pointer;transition:background-color .2s,box-shadow .2s,transform .2s;background:#14B8A6;color:#0A2540;padding:10px 24px;} .ds-panel-btn:hover{background:rgba(20,184,166,0.9);} .ds-panel-btn:focus-visible{outline:2px solid #F1F5F9;outline-offset:2px;} .ds-panel-btn:active{transform:translateY(1px);}"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": "navbar",
+      "description": "14px medium link with 2px teal underline for the active route.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link ds-active\" href=\"#\">Home</a><a class=\"ds-nav-link\" href=\"#\">Services</a><a class=\"ds-nav-link\" href=\"#\">Careers</a></nav>",
+      "css": ".ds-nav{display:flex;gap:32px;align-items:center;height:64px;padding:0 24px;background:#0A2540;font-family:Poppins, Arial, Helvetica, sans-serif;} .ds-nav-link{position:relative;padding:4px 0;font-size:14px;font-weight:500;color:rgba(241,245,249,0.8);text-decoration:none;transition:color .2s;} .ds-nav-link::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:9999px;background:#14B8A6;transform:scaleX(0);transition:transform .3s;} .ds-nav-link:hover,.ds-nav-link.ds-active{color:#14B8A6;} .ds-nav-link:hover::after,.ds-nav-link.ds-active::after{transform:scaleX(1);} .ds-nav-link:focus-visible{outline:2px solid #14B8A6;outline-offset:4px;} .ds-nav-link:active{color:#F1F5F9;}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "",
+      "description": "shadcn default input; neutral, not yet brand-tuned.",
+      "html": "<input class=\"ds-input\" placeholder=\"Your email\" />",
+      "css": ".ds-input{font-family:Poppins, Arial, Helvetica, sans-serif;height:36px;width:280px;border:1px solid #E2E8F0;border-radius:6px;background:transparent;padding:4px 12px;font-size:14px;color:#0A2540;box-shadow:0 1px 2px rgba(0,0,0,0.05);transition:border-color .2s;} .ds-input:hover{border-color:#CBD5E1;} .ds-input:focus-visible{outline:none;box-shadow:0 0 0 1px #14B8A6;} .ds-input:active{border-color:#14B8A6;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Trusted Workshop",
+    "overview": "Soft Deal IT should look like a calm, well-ordered workshop. In this workshop, a small team builds software that businesses depend on every day. Deep navy is the workbench: stable, serious, and constant. Signal Teal marks the craft in the details, such as eyebrows, icons, active states, and borders that light up on hover. Ember Orange is used only when the visitor should act. The page should feel organized and confident, never flashy. Trust comes from clear structure and readable text, not from decoration.\n\nThe site alternates between two surfaces. Dark navy bands hold the hero, footer, and closing calls to action. Light Mist sections hold the working content, which is white cards with thin borders. This rhythm keeps long pages easy to scan for both audiences: a shop owner in Bangladesh and an international buyer.",
+    "keyCharacteristics": [
+      "Dark navy bands frame light Mist working sections.",
+      "Teal is the only accent for status, labels, and hover states. Orange is the only color for actions.",
+      "Primary buttons are pill-shaped. Cards have soft corners (16px radius) and thin slate borders.",
+      "A small uppercase teal eyebrow sits above most section headings.",
+      "Light surfaces stay flat. Glow appears only on the main call to action and the hero visual."
+    ],
+    "rules": [
+      {
+        "name": "The One Action Color Rule",
+        "body": "Ember Orange means \"do this.\" Each view has one orange primary action per group. Never use orange as decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Signal Rule",
+        "body": "Teal marks state and craft: labels, icons, hover, and active states. Never use teal for body text on light grounds.",
+        "section": "colors"
+      },
+      {
+        "name": "The Eyebrow Rule",
+        "body": "A section heading gets at most one teal uppercase eyebrow. The eyebrow names the section in one to three words. It never repeats the heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Earned Glow Rule",
+        "body": "Glow appears only on the most important action in a view and on the hero visual. Never add glow to cards, text, or secondary buttons.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use Workshop Navy (#0A2540) for headings and body text on light grounds, and step down to 70–75% opacity for secondary text.",
+      "**Do** frame pages as dark navy hero, then light Mist working sections, then a dark closing panel or CTA.",
+      "**Do** give each view one Ember Orange (#F97316) primary action, with the pill shape and an arrow icon.",
+      "**Do** use cards with a 16px radius, a Hairline (#E2E8F0) border, and `shadow-sm`, and a teal border on hover.",
+      "**Do** keep content inside `max-w-7xl` with 16, 24, and 32px gutters.",
+      "**Do** keep claims honest: show only the proof that PRODUCT.md confirms."
+    ],
+    "donts": [
+      "**Don't** add hues outside navy, teal, orange, Mist, and white.",
+      "**Don't** reintroduce green. The shadcn `primary` token now maps to Ember Orange and `ring` maps to Signal Teal.",
+      "**Don't** put glow shadows on cards, text, or secondary buttons (The Earned Glow Rule).",
+      "**Don't** use Ember Orange for decoration, backgrounds, or large surfaces.",
+      "**Don't** add a second typeface. Poppins carries every role."
+    ]
+  }
+}

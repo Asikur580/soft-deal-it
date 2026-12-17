@@ -62,14 +62,12 @@ export default function WorkAndTech() {
                   2 Sales Management apps, 1 Shop Management system, and 1
                   E-Commerce platform actively used by our clients.
                 </p>
-                <Link href="/portfolio" className="mt-5 inline-block">
-                  <button
-                    type="button"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#F97316] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_0_20px_rgba(249,115,22,0.45)] hover:bg-[#EA580C] transition-all"
-                  >
-                    <span>Explore All Systems</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
+                <Link
+                  href="/portfolio"
+                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#F97316] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_0_20px_rgba(249,115,22,0.45)] hover:bg-[#EA580C] transition-all"
+                >
+                  <span>Explore All Systems</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </motion.div>
 

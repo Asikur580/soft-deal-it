@@ -41,8 +41,8 @@ export default function Careers() {
                 Join the Soft Deal Team
               </h1>
               <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-[#0A2540]/70">
-                Work with engineers building real-world PHP, JavaScript, Python,
-                and React Native systems used by growing businesses.
+                Help businesses in Bangladesh and abroad find the software they
+                need, and earn commission on every project you bring in.
               </p>
             </div>
 
@@ -79,16 +79,14 @@ export default function Careers() {
                         </p>
                       </div>
 
-                      <Link href={job.href ?? "/contact"}>
-                        <button
-                          type="button"
-                          className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#F97316] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#EA580C] transition-colors"
-                        >
-                          <span>
-                            {job.href ? "View Details & Apply" : "Apply Now"}
-                          </span>
-                          <ArrowRight className="h-4 w-4" />
-                        </button>
+                      <Link
+                        href={job.href ?? "/contact"}
+                        className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#F97316] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#EA580C] transition-colors"
+                      >
+                        <span>
+                          {job.href ? "View Details & Apply" : "Apply Now"}
+                        </span>
+                        <ArrowRight className="h-4 w-4" />
                       </Link>
                     </CardContent>
                   </Card>
@@ -101,18 +99,16 @@ export default function Careers() {
                 Don&apos;t See the Right Role?
               </h2>
               <p className="text-sm sm:text-base text-[#F1F5F9]/75 mb-6 max-w-xl mx-auto">
-                We&apos;re always excited to meet talented PHP, JavaScript,
-                Python, and React Native developers. Send your portfolio or CV
-                to our team.
+                We&apos;re always glad to hear from people who enjoy sales and
+                business development. Send your CV or a short introduction to
+                our team.
               </p>
-              <Link href="/contact">
-                <button
-                  type="button"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#14B8A6] px-6 py-2.5 text-sm font-semibold text-[#0A2540] hover:bg-[#14B8A6]/90 transition-colors"
-                >
-                  <span>Send Your CV</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-full bg-[#14B8A6] px-6 py-2.5 text-sm font-semibold text-[#0A2540] hover:bg-[#14B8A6]/90 transition-colors"
+              >
+                <span>Send Your CV</span>
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>

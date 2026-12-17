@@ -48,14 +48,12 @@ export default function CTA() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="flex flex-wrap items-center justify-center gap-4"
           >
-            <Link href="/contact">
-              <button
-                type="button"
-                className="inline-flex items-center gap-2 rounded-full bg-[#F97316] px-7 py-3 text-sm sm:text-base font-semibold text-white shadow-[0_0_26px_rgba(249,115,22,0.5)] hover:bg-[#EA580C] hover:shadow-[0_0_32px_rgba(249,115,22,0.75)] transition-all"
-              >
-                <span>Book Free 15-Min Demo</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-[#F97316] px-7 py-3 text-sm sm:text-base font-semibold text-white shadow-[0_0_26px_rgba(249,115,22,0.5)] hover:bg-[#EA580C] hover:shadow-[0_0_32px_rgba(249,115,22,0.75)] transition-all"
+            >
+              <span>Book Free 15-Min Demo</span>
+              <ArrowRight className="h-4 w-4" />
             </Link>
 
             <a

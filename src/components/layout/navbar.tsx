@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowRight, Menu, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import SoftDealLogo from '@/components/brand/soft-deal-logo';
 
 interface NavbarProps {
@@ -91,21 +90,16 @@ export default function Navbar({ variant = 'auto' }: NavbarProps) {
 
           {/* Right CTA (10% Orange Accent) */}
           <div className="hidden md:flex items-center">
-            <Link href={pathname === '/' ? '#contact' : '/contact'}>
-              {isDark ? (
-                <button
-                  type="button"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#F97316] px-5 py-2 text-sm font-medium text-white shadow-[0_0_20px_rgba(249,115,22,0.45)] hover:bg-[#EA580C] hover:shadow-[0_0_26px_rgba(249,115,22,0.7)] transition-all"
-                >
-                  <span>Get in Touch</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              ) : (
-                <Button className="bg-[#F97316] hover:bg-[#EA580C] text-white rounded-full">
-                  Get in Touch
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              )}
+            <Link
+              href={pathname === '/' ? '#contact' : '/contact'}
+              className={`inline-flex items-center gap-2 rounded-full bg-[#F97316] px-5 py-2 text-sm font-medium text-white hover:bg-[#EA580C] transition-all ${
+                isDark
+                  ? "shadow-[0_0_20px_rgba(249,115,22,0.45)] hover:shadow-[0_0_26px_rgba(249,115,22,0.7)]"
+                  : "shadow-sm"
+              }`}
+            >
+              <span>Get in Touch</span>
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
@@ -160,14 +154,13 @@ export default function Navbar({ variant = 'auto' }: NavbarProps) {
                 );
               })}
               <div className="px-3 pt-3">
-                <Link href={pathname === '/' ? '#contact' : '/contact'} onClick={() => setIsOpen(false)}>
-                  <button
-                    type="button"
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#F97316] px-5 py-2.5 text-sm font-medium text-white shadow-[0_0_18px_rgba(249,115,22,0.45)] hover:bg-[#EA580C]"
-                  >
-                    <span>Get in Touch</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
+                <Link
+                  href={pathname === '/' ? '#contact' : '/contact'}
+                  onClick={() => setIsOpen(false)}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#F97316] px-5 py-2.5 text-sm font-medium text-white shadow-[0_0_18px_rgba(249,115,22,0.45)] hover:bg-[#EA580C]"
+                >
+                  <span>Get in Touch</span>
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>
