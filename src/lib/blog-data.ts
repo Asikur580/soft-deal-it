@@ -30,9 +30,9 @@ export const blogPosts: BlogPost[] = [
     category: "Web Engineering",
     image: "/images/service-web.jpg",
     author: {
-      name: "Tariq Rahman",
-      role: "Lead Frontend Architect",
-      initials: "TR",
+      name: "Asikur Rahman",
+      role: "Soft Deal IT",
+      initials: "AR",
     },
     tags: ["Next.js", "SaaS", "Performance", "UI/UX"],
     paragraphs: [
@@ -65,9 +65,9 @@ export const blogPosts: BlogPost[] = [
     category: "Mobile Development",
     image: "/images/service-mobile.jpg",
     author: {
-      name: "Nadia Karim",
-      role: "Mobile Tech Lead",
-      initials: "NK",
+      name: "Golam Kibria",
+      role: "Soft Deal IT",
+      initials: "GK",
     },
     tags: ["Flutter", "React Native", "iOS", "Android"],
     paragraphs: [
@@ -95,9 +95,9 @@ export const blogPosts: BlogPost[] = [
     category: "Cloud & Backend",
     image: "/images/project-saas.jpg",
     author: {
-      name: "Arif Hossain",
-      role: "Principal Cloud Engineer",
-      initials: "AH",
+      name: "Golam Kibria",
+      role: "Soft Deal IT",
+      initials: "GK",
     },
     tags: ["SaaS", "Cloud", "PostgreSQL", "Security"],
     paragraphs: [
@@ -125,9 +125,9 @@ export const blogPosts: BlogPost[] = [
     category: "Security",
     image: "/images/project-portal.jpg",
     author: {
-      name: "Tariq Rahman",
-      role: "Lead Frontend Architect",
-      initials: "TR",
+      name: "Asikur Rahman",
+      role: "Soft Deal IT",
+      initials: "AR",
     },
     tags: ["Security", "APIs", "Authentication", "DevOps"],
     paragraphs: [

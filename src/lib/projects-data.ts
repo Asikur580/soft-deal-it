@@ -22,40 +22,6 @@ export interface AgencyProject {
 
 export const agencyProjects: AgencyProject[] = [
   {
-    slug: "radiant-agrovet-sales-order-management",
-    caseStudyHref: "/portfolio/radiant-agrovet-sales-order-management",
-    title: "Radiant Agrovet Sales Management System",
-    clientType: "Agrovet Business · Radiant Agrovet",
-    category: "Web Apps",
-    status: "Client Project",
-    outcome: "Centralized Order-to-Delivery Workflow",
-    beforeAfter:
-      "Moved sales order coordination from WhatsApp and phone calls into one trackable workflow.",
-    clientTestimonial:
-      "Soft Deal IT turned many of our manual tasks into software, saving us time and giving us a clearer view of our business.",
-    description:
-      "Sales officers submit orders, managers review and approve them, and admins prepare products for delivery. The system also provides sales summaries and top-selling product reports.",
-    technologies: [],
-    image: "/images/project/radiant-dashboard.png",
-    gallery: [
-      {
-        src: "/images/project/radiant-dashboard.png",
-        alt: "Radiant Agrovet sales management dashboard",
-      },
-      {
-        src: "/images/project/radiant-total_sales.png",
-        alt: "Radiant Agrovet total sales summary report",
-      },
-      {
-        src: "/images/project/radiant-top_selling.png",
-        alt: "Radiant Agrovet top-selling products report",
-      },
-    ],
-    width: 1916,
-    height: 909,
-    featuredOnHome: false,
-  },
-  {
     slug: "sales-management-system-retail-wholesale",
     solutionHref: "/solutions/sales-management",
     title: "Sales Management System (v1)",
