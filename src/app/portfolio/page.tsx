@@ -37,9 +37,9 @@ export default function Portfolio() {
                 Live Client Systems
               </h1>
               <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-[#0A2540]/70">
-                Sold and active production software—including 2 Sales Management
-                web apps, a Shop Management POS system, and an E-Commerce
-                platform.
+                10+ sold and active production systems—including Sales
+                Management web apps, Shop Management POS, and E-Commerce
+                platforms.
               </p>
             </div>
             {/* Category Filter Pills */}

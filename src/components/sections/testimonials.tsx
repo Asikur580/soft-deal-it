@@ -10,9 +10,12 @@ type Testimonial = {
   author: string;
   position: string;
   showStars?: boolean;
+  /** Only quotes the client has approved in writing are shown on the site. */
+  approved: boolean;
 };
 
-const testimonials: Testimonial[] = [
+const testimonials: Testimonial[] = (
+  [
   {
     initials: "RA",
     quote:
@@ -20,22 +23,37 @@ const testimonials: Testimonial[] = [
     author: "Radiant Agrovet",
     position: "Sales Management System Client",
     showStars: false,
+    approved: true,
+  },
+  // Approved by the client on 2026-12-17. Set `approved: true` only after a
+  // client confirms the wording. Never publish a quote they have not approved.
+  {
+    initials: "VT",
+    quote:
+      "We use Soft Deal's Shop Management System for our daily counter sales and stock. Billing is quicker, and we always know what we have in stock.",
+    author: "Vision Technology",
+    position: "Shop Management System Client",
+    showStars: false,
+    approved: true,
   },
   {
-    initials: "SP",
+    initials: "AP",
     quote:
-      "The Shop Management system made counter billing, supplier tracking, and stock alerts effortless. It paid for itself within the first few months.",
-    author: "Retail Store Client",
-    position: "Shop Management User",
+      "Soft Deal's Sales Management System keeps our orders, invoices, and customer dues in one place. Our team can now follow every order and payment in one system.",
+    author: "Accueil Pharma International",
+    position: "Sales Management System Client",
+    showStars: false,
+    approved: true,
   },
-  {
-    initials: "EC",
-    quote:
-      "Soft Deal built our custom E-Commerce platform cleanly and fast. Order management and admin controls work smoothly for our whole team.",
-    author: "E-Commerce Business Client",
-    position: "Online Retail Storefront",
-  },
-];
+  ] satisfies Testimonial[]
+).filter((testimonial) => testimonial.approved);
+
+const gridLayout =
+  testimonials.length === 1
+    ? "mx-auto max-w-2xl grid-cols-1"
+    : testimonials.length === 2
+      ? "mx-auto max-w-4xl grid-cols-1 md:grid-cols-2"
+      : "grid-cols-1 md:grid-cols-3";
 
 interface TestimonialsProps {
   theme?: "light" | "dark";
@@ -73,13 +91,13 @@ export default function Testimonials({ theme = "light" }: TestimonialsProps) {
                 isDark ? "text-[#F1F5F9]/75" : "text-[#0A2540]/70"
               }`}
             >
-              Feedback from businesses actively running our Sales, Shop, and
-              E-Commerce software in production.
+              Feedback from businesses that use our software to run their
+              work.
             </p>
           </motion.div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className={`grid gap-6 ${gridLayout}`}>
           {testimonials.map((testimonial, index) => (
             <motion.div
               key={testimonial.author}

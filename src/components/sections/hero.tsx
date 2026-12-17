@@ -7,9 +7,9 @@ import { ArrowRight, Play } from "lucide-react";
 import { SoftDealMark } from "@/components/brand/soft-deal-logo";
 
 const heroStats = [
-  { value: "4+", label: "Live Systems in Use" },
-  { value: "100%", label: "Client Satisfaction" },
-  { value: "24/7", label: "Dedicated Support" },
+  { value: "10+", label: "Live Systems" },
+  { value: "10+", label: "Clients Served" },
+  { value: "Free", label: "Live Demo" },
 ];
 
 export default function Hero() {

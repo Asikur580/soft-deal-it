@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
@@ -16,7 +15,16 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, Phone, MapPin, CheckCircle2, ArrowRight, MessageCircle } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  CheckCircle2,
+  AlertCircle,
+  ArrowRight,
+  Loader2,
+  MessageCircle,
+} from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { siteConfig } from "@/lib/site-config";
 
@@ -36,13 +44,19 @@ const formSchema = z.object({
   message: z.string().min(10, "Message must be at least 10 characters"),
 });
 
+// Web3Forms access keys are designed to be public; submissions go to the
+// email address registered with the key. Get one at https://web3forms.com.
+const WEB3FORMS_ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+
+type SubmitStatus = "idle" | "submitting" | "success" | "error";
+
 interface ContactProps {
   theme?: "light" | "dark";
 }
 
 export default function Contact({ theme = "light" }: ContactProps) {
   const isDark = theme === "dark";
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<SubmitStatus>("idle");
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -54,16 +68,47 @@ export default function Contact({ theme = "light" }: ContactProps) {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    setSubmitted(true);
-    form.reset({
-      name: "",
-      email: "",
-      projectType: projectTypes[0],
-      message: "",
-    });
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    if (!WEB3FORMS_ACCESS_KEY) {
+      setStatus("error");
+      return;
+    }
+
+    setStatus("submitting");
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New inquiry: ${values.projectType}`,
+          from_name: "Soft Deal IT Website",
+          name: values.name,
+          email: values.email,
+          replyto: values.email,
+          interested_in: values.projectType,
+          message: values.message,
+        }),
+      });
+      const result = (await response.json()) as { success?: boolean };
+      if (!response.ok || !result.success) throw new Error("Submission failed");
+
+      setStatus("success");
+      form.reset({
+        name: "",
+        email: "",
+        projectType: projectTypes[0],
+        message: "",
+      });
+    } catch {
+      setStatus("error");
+    }
   }
+
+  const isSubmitting = status === "submitting";
 
   return (
     <section
@@ -143,18 +188,46 @@ export default function Contact({ theme = "light" }: ContactProps) {
                 : "rounded-2xl border border-slate-200 bg-[#F1F5F9]/50 p-6 sm:p-8"
             }`}
           >
-            {submitted && (
-              <div
-                className={`mb-6 flex items-center gap-2 rounded-xl px-4 py-3 text-sm ${
-                  isDark
-                    ? "border border-[#14B8A6]/40 bg-[#14B8A6]/15 text-[#F1F5F9]"
-                    : "bg-teal-50 text-teal-800"
-                }`}
-              >
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#14B8A6]" />
-                <span>Thank you! Your inquiry has been received.</span>
-              </div>
-            )}
+            <div aria-live="polite">
+              {status === "success" && (
+                <div
+                  className={`mb-6 flex items-start gap-2 rounded-xl px-4 py-3 text-sm ${
+                    isDark
+                      ? "border border-[#14B8A6]/40 bg-[#14B8A6]/15 text-[#F1F5F9]"
+                      : "bg-teal-50 text-teal-800"
+                  }`}
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#14B8A6]" />
+                  <span>
+                    Thank you! Your inquiry has been sent. We&apos;ll reply to
+                    your email soon.
+                  </span>
+                </div>
+              )}
+              {status === "error" && (
+                <div
+                  role="alert"
+                  className={`mb-6 flex items-start gap-2 rounded-xl px-4 py-3 text-sm ${
+                    isDark
+                      ? "border border-[#F97316]/45 bg-[#F97316]/10 text-[#F1F5F9]"
+                      : "border border-orange-200 bg-orange-50 text-orange-900"
+                  }`}
+                >
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#F97316]" />
+                  <span>
+                    Your message could not be sent. Please try again, or contact
+                    us at{" "}
+                    <a
+                      href={`mailto:${siteConfig.email}`}
+                      className="font-semibold underline underline-offset-2"
+                    >
+                      {siteConfig.email}
+                    </a>{" "}
+                    or on WhatsApp.
+                  </span>
+                </div>
+              )}
+            </div>
 
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -264,20 +337,22 @@ export default function Contact({ theme = "light" }: ContactProps) {
                   )}
                 />
                 <div className="flex flex-wrap items-center gap-3 pt-1">
-                  {isDark ? (
-                    <button
-                      type="submit"
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F97316] px-7 py-2.5 text-sm font-semibold text-white shadow-[0_0_22px_rgba(249,115,22,0.45)] hover:bg-[#EA580C] hover:shadow-[0_0_28px_rgba(249,115,22,0.7)] transition-all"
-                    >
-                      <span>Send Message</span>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className={`inline-flex items-center justify-center gap-2 rounded-full bg-[#F97316] px-7 py-2.5 text-sm font-semibold text-white hover:bg-[#EA580C] transition-all disabled:cursor-not-allowed disabled:opacity-70 ${
+                      isDark
+                        ? "shadow-[0_0_22px_rgba(249,115,22,0.45)] hover:shadow-[0_0_28px_rgba(249,115,22,0.7)]"
+                        : "shadow-sm"
+                    }`}
+                  >
+                    <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
+                    {isSubmitting ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
                       <ArrowRight className="h-4 w-4" />
-                    </button>
-                  ) : (
-                    <Button type="submit" className="bg-[#F97316] hover:bg-[#EA580C] text-white rounded-full px-7">
-                      Send Message
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  )}
+                    )}
+                  </button>
 
                   <a
                     href={buildWhatsAppUrl(

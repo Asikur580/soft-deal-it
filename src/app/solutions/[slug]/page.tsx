@@ -97,6 +97,7 @@ export default function SolutionDetailPage({
                   </Link>
                 </div>
 
+                {solution.techStack.length > 0 && (
                 <div className="mt-7 flex flex-wrap gap-2">
                   {solution.techStack.map((tech) => (
                     <span
@@ -107,6 +108,7 @@ export default function SolutionDetailPage({
                     </span>
                   ))}
                 </div>
+                )}
               </div>
 
               <div className="lg:col-span-6">
@@ -187,7 +189,13 @@ export default function SolutionDetailPage({
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div
+              className={`grid grid-cols-1 gap-6 ${
+                solution.modules.length === 3
+                  ? "md:grid-cols-3"
+                  : "sm:grid-cols-2 lg:grid-cols-4"
+              }`}
+            >
               {solution.modules.map((mod) => (
                 <div
                   key={mod.title}

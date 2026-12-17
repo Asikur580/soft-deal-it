@@ -4,21 +4,39 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { Code2, Smartphone, CheckCircle2 } from "lucide-react";
 
-const webFeatures = [
-  "Sales Management Web Applications",
-  "Shop Management & POS Systems",
-  "Custom E-Commerce Storefronts",
-  "PHP (Laravel), Python (Django / FastAPI)",
-  "JavaScript (Next.js, React, Node.js)",
+type Feature = { name: string; detail: string };
+
+const softwareFeatures: Feature[] = [
+  { name: "Sales Management", detail: "Billing, dealer orders & customer dues" },
+  { name: "Shop POS", detail: "Counter sales, stock & daily profit" },
+  { name: "HRM", detail: "Employees, attendance & live staff tracking" },
+  { name: "CRM", detail: "Customers, leads & follow-ups" },
+  { name: "E-Commerce", detail: "Online store, orders & admin panel" },
 ];
 
-const mobileFeatures = [
-  "React Native iOS & Android Apps",
-  "Custom Business Websites",
-  "Admin Dashboards & Inventory Sync",
-  "REST API & Payment Integration",
-  "Ongoing Maintenance & 24/7 Support",
+const appFeatures: Feature[] = [
+  { name: "Business Websites", detail: "Show your company and collect inquiries" },
+  { name: "Mobile Apps", detail: "Android & iOS apps for your customers or team" },
+  { name: "Dashboards & Reports", detail: "See your business numbers in one place" },
+  { name: "Integrations", detail: "Payment gateways & third-party APIs" },
+  { name: "Support", detail: "Maintenance, updates & 24/7 help after launch" },
 ];
+
+function FeatureList({ items }: { items: Feature[] }) {
+  return (
+    <ul className="space-y-3 sm:col-span-6">
+      {items.map((item) => (
+        <li key={item.name} className="flex items-start gap-2.5 text-sm">
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#14B8A6]" />
+          <span>
+            <span className="font-semibold text-[#0A2540]">{item.name}</span>
+            <span className="block text-[#0A2540]/70">{item.detail}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function WhatWeDo() {
   return (
@@ -38,13 +56,14 @@ export default function WhatWeDo() {
             What We Do
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-[#0A2540]/70">
-            We build custom web applications, websites, and React Native mobile
-            apps across PHP, JavaScript, and Python frameworks.
+            We build software that runs your business every day: sales, shop,
+            staff, and customers. We also build websites and mobile apps. Our
+            clients are in Bangladesh and abroad.
           </p>
         </motion.div>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-          {/* Card 1: Custom Web Applications */}
+          {/* Card 1: Business Management Software */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -58,26 +77,16 @@ export default function WhatWeDo() {
               </div>
               <div>
                 <h3 className="text-xl font-bold text-[#0A2540]">
-                  Custom Web Applications
+                  Business Management Software
                 </h3>
                 <p className="text-sm text-[#0A2540]/65">
-                  Sales, Shop POS &amp; E-Commerce Systems
+                  Ready systems, customized to how you work
                 </p>
               </div>
             </div>
 
             <div className="mt-6 grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
-              <ul className="space-y-3 sm:col-span-6">
-                {webFeatures.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-center gap-2.5 text-sm font-medium text-[#0A2540]/85"
-                  >
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#14B8A6]" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <FeatureList items={softwareFeatures} />
 
               <div className="sm:col-span-6">
                 <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md">
@@ -93,7 +102,7 @@ export default function WhatWeDo() {
             </div>
           </motion.div>
 
-          {/* Card 2: Websites & React Native Mobile Apps */}
+          {/* Card 2: Websites & Mobile Apps */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -107,26 +116,16 @@ export default function WhatWeDo() {
               </div>
               <div>
                 <h3 className="text-xl font-bold text-[#0A2540]">
-                  Websites &amp; React Native Apps
+                  Websites &amp; Mobile Apps
                 </h3>
                 <p className="text-sm text-[#0A2540]/65">
-                  Cross-Platform Mobile &amp; Business Sites
+                  Built from scratch for your business
                 </p>
               </div>
             </div>
 
             <div className="mt-6 grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
-              <ul className="space-y-3 sm:col-span-6">
-                {mobileFeatures.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-center gap-2.5 text-sm font-medium text-[#0A2540]/85"
-                  >
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#14B8A6]" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <FeatureList items={appFeatures} />
 
               <div className="sm:col-span-6">
                 <div className="overflow-hidden rounded-xl border border-slate-200 bg-[#0A2540] shadow-md">

@@ -1,5 +1,5 @@
 export interface SolutionPageData {
-  slug: "sales-management" | "shop-management" | "ecommerce";
+  slug: "sales-management" | "shop-management" | "ecommerce" | "hrm";
   eyebrow: string;
   title: string;
   highlight: string;
@@ -28,7 +28,7 @@ export const solutionsData: Record<string, SolutionPageData> = {
     description:
       "Replace manual ledgers and scattered spreadsheets with a battle-tested sales, billing, dealer order, and due-tracking web system already running live for businesses.",
     targetAudience: "Wholesalers, Distributors & Multi-Branch Sales Teams",
-    deployedCount: "2 Live Systems Running in Production",
+    deployedCount: "Part of Our 10+ Live Systems in Production",
     image: "/images/project-saas.jpg",
     width: 680,
     height: 460,
@@ -157,5 +157,45 @@ export const solutionsData: Record<string, SolutionPageData> = {
     ],
     whatsappMessage:
       "Hi Soft Deal, I want a demo and quote for your Custom E-Commerce System.",
+  },
+  hrm: {
+    slug: "hrm",
+    eyebrow: "Live Client Product • HR & Field Teams",
+    title: "HRM",
+    highlight: "System",
+    description:
+      "Manage employee records, daily attendance, and live location tracking of your field staff from one web dashboard.",
+    targetAudience: "Businesses with Office Staff & Field Teams",
+    deployedCount: "Part of Our 10+ Live Systems in Production",
+    image: "/images/project-portal.jpg",
+    width: 710,
+    height: 510,
+    techStack: [],
+    beforeItems: [
+      "Employee information kept in paper files and spreadsheets",
+      "Attendance recorded in registers and checked by hand",
+      "No way to see where field staff are during work hours",
+    ],
+    afterItems: [
+      "All employee records in one searchable dashboard",
+      "Daily attendance recorded and reviewed in the system",
+      "Live location of field staff on the map during work hours",
+    ],
+    modules: [
+      {
+        title: "Employee Management",
+        detail: "Keep each employee's profile, role, department, and contact details in one place.",
+      },
+      {
+        title: "Attendance",
+        detail: "Record daily attendance and review who is present, absent, or late.",
+      },
+      {
+        title: "Live Tracking",
+        detail: "See the live location of field staff so managers know where the team is working.",
+      },
+    ],
+    whatsappMessage:
+      "Hi Soft Deal, I saw your HRM System page and want a free 15-min live demo.",
   },
 };

@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/solutions/sales-management",
     "/solutions/shop-management",
     "/solutions/ecommerce",
+    "/solutions/hrm",
   ].map((route) => ({
     url: `${baseUrl}${route === "" ? "/" : `${route}/`}`,
     lastModified: new Date(),

@@ -89,6 +89,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/solutions/hrm"
+                  className="hover:text-[#14B8A6] transition-colors"
+                >
+                  HRM System
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/services"
                   className="hover:text-[#14B8A6] transition-colors"
                 >

@@ -7,7 +7,7 @@ import { ChevronDown } from "lucide-react";
 const faqs = [
   {
     q: "Can we see a live demo of your Sales, Shop, or E-Commerce software before buying?",
-    a: "Yes! All 4 systems (2 Sales Management web apps, Shop Management POS, and our E-Commerce platform) are live in production. Book a free 15-minute screen-share demo via WhatsApp or our form.",
+    a: "Yes! We have 10+ systems live in production, including Sales Management web apps, Shop Management POS, and E-Commerce platforms. Book a free 15-minute screen-share demo via WhatsApp or our form.",
   },
   {
     q: "Can you customize the Sales or Shop Management software for our workflow?",

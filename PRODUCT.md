@@ -25,6 +25,7 @@ Soft Deal IT sells ready, working business systems (Sales Management, Shop Manag
 ## Operating Context
 
 - Visitors often find the site through Google search or the company Facebook page.
+- The contact form sends submissions through Web3Forms to `softdealit2024@gmail.com`. The access key is in `.env.local` as `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` and is inlined at build time.
 - Most sales conversations move to WhatsApp (`+8801824580580`) or email (`contact@softdealit.com`).
 - The site is a static export (`output: "export"`, `trailingSlash: true`) built with Next.js 14, Tailwind CSS, and framer-motion. Canonical domain: `https://softdealit.com`.
 
@@ -47,15 +48,14 @@ Soft Deal IT sells ready, working business systems (Sales Management, Shop Manag
 
 ## Evidence on Hand
 
-- **Confirmed:**
+- **Confirmed by the owner on 2026-12-17:**
   - The four pricing packages. These are Business Website (Custom Quote), Sales / Shop POS (Live Demo Ready), E-Commerce System (Custom Quote), and Custom App / SaaS (Scope-Based).
-  - "10+ Clients Served". This is the only stat in the homepage hero.
-- **Not confirmed. Do not repeat these claims or add new ones like them without approval:**
-  - "4+ Live Systems in Use", "100% Client Satisfaction", and "24/7 Dedicated Support". These were removed from the hero on 2026-12-17. "24/7" support still appears in the about page, about-agency, FAQ, pricing, and process sections.
-  - The "4 live systems in production" claim in the FAQ.
-  - The testimonial attributed to "Retail Store Client".
-  - The testimonial attributed to "E-Commerce Business Client".
-- **Radiant Agrovet:** Radiant Agrovet was a named client project. Its case study and portfolio entry were removed on 2026-12-17. Its testimonial is still on the homepage, and the decision about it is pending.
+  - "10+ Clients Served" and "10+ Live Systems". The hero stats are "10+ Live Systems", "10+ Clients Served", and "Free Live Demo" (set 2026-12-17).
+  - 10+ live systems in client use, including Sales Management, Shop Management POS, and E-Commerce platforms. The whole site uses "10+" (updated 2026-12-17; the earlier count was 4).
+  - 24/7 support for clients.
+  - Client ideas, designs, and data are kept fully confidential.
+- **Removed as unprovable:** "100% Client Satisfaction". It was removed from the hero on 2026-12-17. Do not reintroduce it.
+- **Testimonials (2026-12-17):** The homepage shows only named-company quotes. Radiant Agrovet's quote is live. Vision Technology (Shop Management) and Accueil Pharma International (Sales Management) approved their quotes on 2026-12-17; all three are live. The unnamed "Retail Store Client" and "E-Commerce Business Client" quotes were removed.
 - **Do not invent:** client names, case studies, metrics, testimonials, or prices.
 
 ## Product Principles

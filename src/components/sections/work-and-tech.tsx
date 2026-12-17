@@ -3,29 +3,28 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  ArrowRight,
-  Globe,
-  Smartphone,
-  Cpu,
-  Layers,
-  Database,
-  Code2,
-  Terminal,
-  Server,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { agencyProjects } from "@/lib/projects-data";
 
 const techStack = [
-  { name: "PHP / Laravel", icon: Server },
-  { name: "JavaScript", icon: Terminal },
-  { name: "Next.js / React", icon: Globe },
-  { name: "Node.js", icon: Cpu },
-  { name: "Python", icon: Code2 },
-  { name: "Django / FastAPI", icon: Layers },
-  { name: "React Native", icon: Smartphone },
-  { name: "MySQL / Postgres", icon: Database },
+  "PHP / Laravel",
+  "JavaScript",
+  "Next.js / React",
+  "Node.js",
+  "Python",
+  "Django / FastAPI",
+  "React Native",
+  "MySQL / PostgreSQL",
 ];
+
+const ease = [0.25, 1, 0.5, 1] as const;
+
+function splitFeatures(outcome: string) {
+  return outcome
+    .split(/\s*,\s*|\s*&\s*/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
 
 export default function WorkAndTech() {
   const liveSystems = agencyProjects.filter((p) => p.featuredOnHome);
@@ -33,123 +32,126 @@ export default function WorkAndTech() {
   return (
     <section
       id="work"
-      className="relative overflow-hidden bg-[#0A2540] py-20 text-[#F1F5F9]"
+      className="relative overflow-hidden bg-[#0A2540] py-20 text-[#F1F5F9] sm:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_50%_at_30%_50%,rgba(20,184,166,0.14),transparent_70%)]"
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-          {/* Left: 4 Live Deployed Systems */}
-          <div className="lg:col-span-8">
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45 }}
-                className="md:col-span-4"
-              >
-                <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-[#14B8A6]">
-                  Live in Production
-                </span>
-                <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#F1F5F9]">
-                  Sold &amp; Active Systems
-                </h2>
-                <p className="mt-2.5 text-sm text-[#F1F5F9]/75 leading-relaxed">
-                  2 Sales Management apps, 1 Shop Management system, and 1
-                  E-Commerce platform actively used by our clients.
-                </p>
-                <Link
-                  href="/portfolio"
-                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#F97316] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_0_20px_rgba(249,115,22,0.45)] hover:bg-[#EA580C] transition-all"
-                >
-                  <span>Explore All Systems</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </motion.div>
-
-              {/* 4 Live Systems Grid (2x2) */}
-              <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {liveSystems.map((project, idx) => (
-                  <motion.div
-                    key={project.slug}
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.45, delay: idx * 0.08 }}
-                    className="group overflow-hidden rounded-xl border border-[#14B8A6]/30 bg-[#061729] p-3 shadow-lg hover:border-[#14B8A6] transition-all"
-                  >
-                    <div className="relative overflow-hidden rounded-lg bg-[#051322]">
-                      <Image
-                        src={project.image}
-                        alt={project.title}
-                        width={project.width}
-                        height={project.height}
-                        className="h-28 w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <span className="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-[#0A2540]/90 px-2.5 py-0.5 text-[10px] font-semibold text-[#14B8A6] border border-[#14B8A6]/40">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" />
-                        {project.status}
-                      </span>
-                    </div>
-                    <div className="mt-2.5 flex items-center justify-between gap-2 text-xs">
-                      <Link
-                        href={project.solutionHref ?? "/portfolio"}
-                        className="font-semibold text-[#F1F5F9] hover:text-[#14B8A6] truncate transition-colors"
-                      >
-                        {project.title}
-                      </Link>
-                      <Link
-                        href={project.solutionHref ?? "#contact"}
-                        className="shrink-0 text-[10px] font-semibold text-[#F97316] hover:underline"
-                      >
-                        View Demo →
-                      </Link>
-                    </div>
-                    <p className="mt-1 text-[11px] text-[#F1F5F9]/65 truncate">
-                      {project.outcome} • {project.technologies.slice(0, 2).join(", ")}
-                    </p>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Right: Technologies We Use (PHP, JS, Python + React Native) */}
-          <motion.div
-            initial={{ opacity: 0, x: 16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45 }}
-            className="lg:col-span-4 lg:border-l lg:border-white/10 lg:pl-8"
-          >
-            <h3 className="text-base font-bold text-[#F1F5F9] mb-1">
-              Technologies We Use
-            </h3>
-            <p className="text-xs text-[#F1F5F9]/65 mb-4">
-              All frameworks across PHP, JavaScript &amp; Python + React Native
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, ease }}
+          className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+        >
+          <div className="max-w-2xl">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#14B8A6]">
+              Our Work
+            </span>
+            <h2 className="mt-2 text-3xl font-bold sm:text-4xl">
+              Sold &amp; Active Systems
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-[#F1F5F9]/75">
+              Our clients use 10+ of our systems to run their sales, shops,
+              staff, and online stores. Each one is customized to the
+              client&apos;s workflow.
             </p>
-            <div className="grid grid-cols-4 gap-2.5">
-              {techStack.map((tech) => {
-                const Icon = tech.icon;
-                return (
-                  <div
-                    key={tech.name}
-                    className="flex flex-col items-center justify-center rounded-xl border border-[#14B8A6]/20 bg-[#061729]/80 px-2 py-3 text-center hover:border-[#14B8A6]/60 transition-colors"
+          </div>
+          <Link
+            href="/portfolio"
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#14B8A6]/40 px-5 py-2.5 text-sm font-semibold text-[#F1F5F9] transition-colors hover:border-[#14B8A6] hover:bg-[#14B8A6]/10 md:self-auto"
+          >
+            <span>See All Projects</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </motion.div>
+
+        {/* Systems */}
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          {liveSystems.map((project, idx) => {
+            const href = project.solutionHref ?? "/portfolio";
+            return (
+              <motion.article
+                key={project.slug}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.06, ease }}
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#14B8A6]/20 bg-[#061729] transition-colors hover:border-[#14B8A6]/60 focus-within:border-[#14B8A6] focus-within:ring-2 focus-within:ring-[#14B8A6] focus-within:ring-offset-2 focus-within:ring-offset-[#0A2540]"
+              >
+                <div className="relative aspect-[2/1] overflow-hidden bg-[#051322]">
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} screenshot`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 620px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                  <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-[#14B8A6]/40 bg-[#0A2540]/90 px-3 py-1 text-xs font-semibold text-[#14B8A6]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#14B8A6]" />
+                    {project.status}
+                  </span>
+                </div>
+
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <h3 className="text-xl font-bold">
+                    <Link
+                      href={href}
+                      className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+                      aria-describedby={`${project.slug}-features`}
+                    >
+                      {project.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-1 text-sm text-[#F1F5F9]/60">
+                    {project.clientType}
+                  </p>
+
+                  <ul
+                    id={`${project.slug}-features`}
+                    className="mt-4 flex flex-wrap gap-2"
                   >
-                    <Icon className="h-5 w-5 text-[#14B8A6]" />
-                    <span className="mt-1.5 text-[10px] font-medium text-[#F1F5F9]/85 leading-tight">
-                      {tech.name}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </motion.div>
+                    {splitFeatures(project.outcome).map((feature) => (
+                      <li
+                        key={feature}
+                        className="rounded-full bg-[#14B8A6]/10 px-3 py-1 text-xs font-medium text-[#F1F5F9]/85"
+                      >
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <span className="mt-5 inline-flex items-center gap-1.5 pt-1 text-sm font-semibold text-[#14B8A6] transition-colors group-hover:text-[#2DD4BF]">
+                    View Details
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
+
+        {/* Tech stack */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, ease }}
+          className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-8 lg:flex-row lg:items-center lg:gap-8"
+        >
+          <h3 className="shrink-0 text-sm font-semibold text-[#F1F5F9]">
+            Built with
+          </h3>
+          <ul className="flex flex-wrap gap-2">
+            {techStack.map((tech) => (
+              <li
+                key={tech}
+                className="rounded-lg border border-white/10 bg-[#061729]/80 px-3 py-1.5 text-xs font-medium text-[#F1F5F9]/80"
+              >
+                {tech}
+              </li>
+            ))}
+          </ul>
+        </motion.div>
       </div>
     </section>
   );

@@ -70,7 +70,7 @@ export default function AboutAgency() {
                   </div>
                   <div className="grid grid-cols-2 gap-3 border-t border-white/10 pt-3">
                     <div>
-                      <div className="text-xl font-bold text-[#14B8A6]">4+</div>
+                      <div className="text-xl font-bold text-[#14B8A6]">10+</div>
                       <div className="text-[11px] text-[#F1F5F9]/70">Live Systems</div>
                     </div>
                     <div>
