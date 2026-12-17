@@ -7,38 +7,22 @@ import Footer from "@/components/layout/footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, MapPin, Clock, Briefcase } from "lucide-react";
 
-const jobOpenings = [
+const jobOpenings: {
+  title: string;
+  location: string;
+  type: string;
+  experience: string;
+  description: string;
+  href?: string;
+}[] = [
   {
-    title: "PHP / Laravel Full-Stack Developer",
-    location: "Rajshahi / Remote",
-    type: "Full-time",
-    experience: "1.5+ Years",
+    title: "Freelance Software Sales Executive",
+    location: "100% Remote",
+    type: "Freelance / Commission",
+    experience: "Freshers Welcome",
     description:
-      "Build and maintain Sales Management, Shop POS, and custom business web applications using PHP, Laravel, and MySQL.",
-  },
-  {
-    title: "JavaScript / Next.js Developer",
-    location: "Rajshahi / Remote",
-    type: "Full-time",
-    experience: "1.5+ Years",
-    description:
-      "Engineer fast storefronts, custom dashboards, and full-stack web apps with React, Next.js, Node.js, and TypeScript.",
-  },
-  {
-    title: "Python (Django / FastAPI) Engineer",
-    location: "Remote",
-    type: "Full-time",
-    experience: "1.5+ Years",
-    description:
-      "Design scalable backend APIs, automation workflows, and enterprise data platforms using Python frameworks and PostgreSQL.",
-  },
-  {
-    title: "React Native Mobile Developer",
-    location: "Rajshahi / Remote",
-    type: "Full-time",
-    experience: "1.5+ Years",
-    description:
-      "Deliver smooth cross-platform iOS and Android apps integrated with our web and e-commerce backends.",
+      "Find clients in Bangladesh and abroad for our custom software, ERP, POS, and e-commerce services. Earn 15%–25% commission per successful project.",
+    href: "/careers/freelance-software-sales-executive",
   },
 ];
 
@@ -95,12 +79,14 @@ export default function Careers() {
                         </p>
                       </div>
 
-                      <Link href="/contact">
+                      <Link href={job.href ?? "/contact"}>
                         <button
                           type="button"
                           className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#F97316] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#EA580C] transition-colors"
                         >
-                          <span>Apply Now</span>
+                          <span>
+                            {job.href ? "View Details & Apply" : "Apply Now"}
+                          </span>
                           <ArrowRight className="h-4 w-4" />
                         </button>
                       </Link>

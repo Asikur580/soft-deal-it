@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     "/blog",
     "/careers",
+    "/careers/freelance-software-sales-executive",
     "/solutions/sales-management",
     "/solutions/shop-management",
     "/solutions/ecommerce",
