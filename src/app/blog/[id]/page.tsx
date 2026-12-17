@@ -7,6 +7,17 @@ import Footer from "@/components/layout/footer";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { CalendarDays, Clock, ChevronLeft, ArrowRight } from "lucide-react";
 import { blogPosts } from "@/lib/blog-data";
+import { siteConfig } from "@/lib/site-config";
+import JsonLd from "@/components/seo/json-ld";
+
+function toIsoDate(date: string) {
+  const parsed = new Date(date);
+  if (Number.isNaN(parsed.getTime())) return undefined;
+  // Use local date parts: toISOString() would shift the day in UTC+ timezones.
+  const month = String(parsed.getMonth() + 1).padStart(2, "0");
+  const day = String(parsed.getDate()).padStart(2, "0");
+  return `${parsed.getFullYear()}-${month}-${day}`;
+}
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ id: post.slug }));
@@ -38,12 +49,36 @@ export default function BlogPostPage({
   const post = blogPosts.find((p) => p.slug === params.id);
   if (!post) notFound();
 
+  const postUrl = `${siteConfig.domain}/blog/${post.slug}/`;
+  const blogPostingJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    image: `${siteConfig.domain}${post.image}`,
+    datePublished: toIsoDate(post.date),
+    author: { "@type": "Person", name: post.author.name },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteConfig.domain}/icon-512.png`,
+      },
+    },
+    mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
+    url: postUrl,
+    keywords: post.tags.join(", "),
+    articleSection: post.category,
+  };
+
   const relatedPosts = blogPosts
     .filter((p) => p.slug !== post.slug)
     .slice(0, 2);
 
   return (
     <div className="min-h-screen bg-white text-[#0A2540]">
+      <JsonLd data={blogPostingJsonLd} />
       <Navbar variant="dark" />
       <main className="pt-24 pb-20">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">

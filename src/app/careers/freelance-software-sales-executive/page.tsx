@@ -15,15 +15,25 @@ import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 import { siteConfig } from "@/lib/site-config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import JsonLd from "@/components/seo/json-ld";
 
 const jobTitle = "Freelance Software Sales Executive";
 const applySubject = `Application for ${jobTitle}`;
 
+const pageDescription =
+  "Soft Deal IT is hiring remote Freelance Software Sales Executives for Bangladesh and international markets. Earn 15%–25% commission per successful project.";
+
 export const metadata: Metadata = {
   title: `${jobTitle} (Commission-Based)`,
-  description:
-    "Soft Deal IT is hiring remote Freelance Software Sales Executives for Bangladesh and international markets. Earn 15%–25% commission per successful project.",
+  description: pageDescription,
+  openGraph: {
+    title: `${jobTitle} (Commission-Based) | Soft Deal IT`,
+    description: pageDescription,
+  },
 };
+
+// Date the role was published. Update it if the posting is re-opened.
+const DATE_POSTED = "2026-12-17";
 
 const positionDetails = [
   { icon: Briefcase, label: "Position", value: jobTitle },
@@ -84,6 +94,38 @@ const benefits = [
   "Build your professional sales and business development career.",
 ];
 
+const listHtml = (items: string[]) =>
+  `<ul>${items.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+
+const jobPostingJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  title: jobTitle,
+  description: [
+    `<p>${pageDescription}</p>`,
+    "<h3>Key Responsibilities</h3>",
+    listHtml(responsibilities),
+    "<h3>Requirements</h3>",
+    listHtml(requirements),
+    "<h3>Commission &amp; Payment Policy</h3>",
+    listHtml(commissionPolicy),
+  ].join(""),
+  datePosted: DATE_POSTED,
+  employmentType: ["CONTRACTOR", "PART_TIME"],
+  jobLocationType: "TELECOMMUTE",
+  applicantLocationRequirements: {
+    "@type": "Country",
+    name: "Bangladesh",
+  },
+  hiringOrganization: {
+    "@type": "Organization",
+    name: siteConfig.name,
+    sameAs: siteConfig.domain,
+    logo: `${siteConfig.domain}/icon-512.png`,
+  },
+  directApply: false,
+};
+
 function BulletList({ items }: { items: string[] }) {
   return (
     <ul className="space-y-3">
@@ -119,6 +161,7 @@ export default function FreelanceSalesExecutiveJob() {
 
   return (
     <div className="min-h-screen bg-[#F1F5F9] text-[#0A2540]">
+      <JsonLd data={jobPostingJsonLd} />
       <Navbar variant="dark" />
       <main className="pt-16">
         <section className="bg-[#0A2540] py-16 text-[#F1F5F9] sm:py-20">
